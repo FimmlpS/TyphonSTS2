@@ -17,8 +17,9 @@ scale = Vector2(0.5, 0.5)
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -100.0
-offset_right = 100.0
+offset_left = -113.0
+offset_top = -234.0
+offset_right = 113.0
 offset_bottom = 40.0
 
 [node name="IntentPos" type="Marker2D" parent="."]

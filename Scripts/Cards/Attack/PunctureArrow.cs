@@ -43,7 +43,7 @@ public class PunctureArrow : AbstractTyphonCard
         .FromCard(this)
         .Targeting(cardPlay.Target)
         .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Purple))
-        .WithAttackerAnim("Shiv", 0.2f)
+        .OnlyPlayAnimOnce()
         .Execute(choiceContext);
     
     }

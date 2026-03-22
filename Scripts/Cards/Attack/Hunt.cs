@@ -73,12 +73,13 @@ public class Hunt : AbstractTyphonCard
             }
         }
 
+        
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
         .FromCard(this)
         .Targeting(cardPlay.Target)
         .WithHitCount(attackTimes)
         .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Purple))
-        .WithAttackerAnim("Shiv", 0.2f)
+        .OnlyPlayAnimOnce()
         .Execute(choiceContext);
     
     }
