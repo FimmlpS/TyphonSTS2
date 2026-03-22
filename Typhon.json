@@ -1,0 +1,11 @@
+{
+    "id": "Typhon",           
+    "name":"提丰Typhon",
+    "author":"FimmlpS",
+    "description":"A character mod from Arknights",
+    "version":"0.1.0",
+    "has_pck": true,         
+    "has_dll": true,        
+    "dependencies": ["BaseLib"],    
+    "affects_gameplay": true
+}

@@ -1,0 +1,10 @@
+{
+    "TYPHON-HUNT.title":"狩猎{Typhon_Hunt}",
+    "TYPHON-HUNT.description":"抽到这张牌时，给予随机敌人[blue]{Typhon_Hunt}[/blue]层[gold]虚弱[/gold]。若其已经拥有虚弱，改为给予[blue]{Typhon_Hunt}[/blue]层[gold]创伤[/gold]。",
+
+    "TYPHON-CONTINUE.title":"连射",
+    "TYPHON-CONTINUE.description":"如果与你打出的上一张牌类型[blue]相同[/blue]，耗能-1，打出后[gold]消耗[/gold]。",
+
+    "TYPHON-ALTERNATE.title":"反射",
+    "TYPHON-ALTERNATE.description":"如果与你打出的上一张牌类型[blue]不同[/blue]，耗能+1，额外打出一次。"
+}

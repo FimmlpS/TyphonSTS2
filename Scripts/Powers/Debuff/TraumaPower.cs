@@ -1,0 +1,92 @@
+using BaseLib.Extensions;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
+
+namespace Typhon.Scripts.Powers.Buff;
+
+public class TraumaPower : AbstractTyphonPower
+{
+    public override PowerType Type => PowerType.Debuff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override int DisplayAmount => Amount * 25;
+
+    private class Data
+    {
+        public CardPlay? cardPlayToModify;
+
+        public int amountWhenPlayStarted;
+    }
+
+    protected override object? InitInternalData()
+    {
+        return new Data();
+    }
+
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        if (cardPlay.Card?.Type == CardType.Attack)
+        {
+            if(cardPlay.Target == Owner || cardPlay.Card.TargetType == TargetType.AllEnemies)
+            {
+                Data internalData = GetInternalData<Data>();
+                if(internalData.cardPlayToModify == null)
+                {
+                    internalData.cardPlayToModify = cardPlay;
+                    internalData.amountWhenPlayStarted = base.Amount;
+                }
+            }
+        }
+        return base.BeforeCardPlayed(cardPlay);
+    }
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        Data internalData = GetInternalData<Data>();
+        if (cardPlay == internalData.cardPlayToModify) 
+        {
+            await PowerCmd.ModifyAmount(this, -internalData.amountWhenPlayStarted, null, null);
+        }
+    }
+
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if(target != Owner)
+        {
+            return 1m;
+        }
+
+        if (!props.IsPoweredAttack_())
+        {
+            return 1m;
+        }
+
+        Data internalData = GetInternalData<Data>();
+        if(internalData.cardPlayToModify != null && cardSource != null && cardSource != internalData.cardPlayToModify.Card)
+        {
+            return 1m;
+        }
+
+        if(internalData.cardPlayToModify !=null && internalData.cardPlayToModify.Card.Owner?.Creature != dealer)
+        {
+            return 1m;
+        }
+        return 1m + 0.25m * base.Amount;
+    }
+
+    // public override Task AfterModifyingDamageAmount(CardModel? cardSource)
+    // {
+    //     Data internalData = GetInternalData<Data>();
+    //     if(internalData.cardPlayToModify != null && cardSource != null && cardSource != internalData.cardPlayToModify.Card)
+    //     {
+    //         return Task.CompletedTask;
+    //     }
+    //     Flash();
+    //     return Task.CompletedTask;
+    // }
+}

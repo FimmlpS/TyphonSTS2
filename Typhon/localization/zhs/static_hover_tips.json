@@ -1,0 +1,5 @@
+{
+    "TYPHON-HUNT.title":"狩猎{Typhon_Hunt}",
+    "TYPHON-HUNT.description":"抽到这张牌时，给予随机敌人[blue]{Typhon_Hunt}[/blue]层[gold]虚弱[/gold]。若其已经拥有虚弱，改为给予[blue]{Typhon_Hunt}[/blue]层[gold]创伤[/gold]。",
+    "TYPHON-HUNT.extraText":"[gold]狩猎[/gold]{Typhon_Hunt}。"
+}

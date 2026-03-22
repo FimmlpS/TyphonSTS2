@@ -1,0 +1,17 @@
+{
+  "TYPHON-TYPHON.aromaPrinciple": "[sine][blue]风从冻原掠过的速度是13m/s，就像过去九年一样——从未停息[/blue][/sine]",
+  "TYPHON-TYPHON.banter.alive.endTurnPing": "……",
+  "TYPHON-TYPHON.banter.dead.endTurnPing": "……",
+  "TYPHON-TYPHON.cardsModifierDescription": "提丰的卡牌现在会出现在奖励和商店中。",
+  "TYPHON-TYPHON.cardsModifierTitle": "提丰卡牌",
+  "TYPHON-TYPHON.description": "风从冻原掠过的速度是13m/s，就像过去九年一样——\n——从未停息",
+  "TYPHON-TYPHON.eventDeathPrevention": "……",
+  "TYPHON-TYPHON.goldMonologue": "[sine]金币，身外之物[/sine]",
+  "TYPHON-TYPHON.possessiveAdjective": "她的",
+  "TYPHON-TYPHON.pronounObject": "她",
+  "TYPHON-TYPHON.pronounPossessive": "她的",
+  "TYPHON-TYPHON.pronounSubject": "她",
+  "TYPHON-TYPHON.title": "提丰",
+  "TYPHON-TYPHON.titleObject": "提丰",
+  "TYPHON-TYPHON.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。"
+}

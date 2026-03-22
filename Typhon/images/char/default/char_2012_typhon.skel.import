@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://bxgagu0t60j5v"
+path="res://.godot/imported/char_2012_typhon.skel-440a6e89d4eb3aa55ea97710c7e8a6f5.spskel"
+
+[deps]
+
+source_file="res://Typhon/images/char/default/char_2012_typhon.skel"
+dest_files=["res://.godot/imported/char_2012_typhon.skel-440a6e89d4eb3aa55ea97710c7e8a6f5.spskel"]
+
+[params]
+

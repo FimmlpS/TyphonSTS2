@@ -1,0 +1,51 @@
+{
+	"TYPHON-STRIKE.title":"打击",
+	"TYPHON-STRIKE.description":"造成{Damage:diff()}点伤害。",
+
+	"TYPHON-DEFEND.title":"防御",
+	"TYPHON-DEFEND.description":"获得{Block:diff()}点[gold]格挡[/gold]。",
+
+	"TYPHON-HUNT.title":"狩猎",
+	"TYPHON-HUNT.description":"造成{Damage:diff()}点伤害。\n若目标拥有[gold]虚弱[/gold]，额外造成一次伤害。",
+
+	"TYPHON-SHARP_AS_TOOTH.title":"锐如兽牙",
+	"TYPHON-SHARP_AS_TOOTH.description":"失去{DexterityPower:diff()}点[gold]敏捷[/gold]。\n获得{PlatingPower:diff()}层[gold]覆甲[/gold]。",
+
+	"BASIC-COMMON":"",
+
+	"TYPHON-PUNCTURE_ARROW.title":"穿刺箭",
+	"TYPHON-PUNCTURE_ARROW.description":"造成{CalculatedDamage:diff()}点伤害。\n目标每获得过3点[gold]格挡[/gold]，就额外造成{ExtraDamage:diff()}点伤害。",
+
+	"TYPHON-COUNTER_ARROW.title":"反彻箭",
+	"TYPHON-COUNTER_ARROW.description":"造成{CalculatedDamage:diff()}点伤害。\n你每拥有3点[gold]格挡[/gold]，就额外造成{ExtraDamage:diff()}点伤害。",
+
+	"TYPHON-DRAG_LIGHT_ARROW.title":"曳光箭",
+	"TYPHON-DRAG_LIGHT_ARROW.description":"造成{CalculatedDamage:diff()}点伤害。\n你每拥有一种[gold]效果[/gold]，就额外造成{ExtraDamage:diff()}点伤害。",
+
+	"TYPHON-SPOT_NIGHT_ARROW.title":"夜影箭",
+	"TYPHON-SPOT_NIGHT_ARROW.description":"造成{CalculatedDamage:diff()}点伤害。\n目标每拥有一种[gold]效果[/gold]，就额外造成{ExtraDamage:diff()}点伤害。",
+
+	"TYPHON-DETERMINED_ROAD.title":"前路已定",
+	"TYPHON-DETERMINED_ROAD.description":"给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n给予{VulnerablePower:diff()}层[gold]易伤[/gold]。",
+
+	"TYPHON-SHIPPING.title":"行舟",
+	"TYPHON-SHIPPING.description":"丢弃{Cards:diff()}张手牌。\n将{Cards:diff()}张弃牌堆的牌放到抽牌堆顶。",
+
+	"COMMON-UNCOMMON":"",
+
+	"TYPHON-TIME_SHOCK.title":"时间冲击",
+	"TYPHON-TIME_SHOCK.description":"给你每回合抽到的第一张牌添加[gold]连射[/gold]。{IfUpgraded:show:\n抽{Cards:diff()张牌。}|}",
+
+	"TYPHON-DRAW_ARROW.title":"抽箭",
+	"TYPHON-DRAW_ARROW.description":"将{Cards:diff()}张随机的攻击牌加入你的手牌。\n为这些牌添加[gold]连射[/gold]。",
+
+	"UNCOMMON-RARE":"",
+
+	"TYPHON-HUNT_TOGETHER.title":"联合狩猎",
+	"TYPHON-HUNT_TOGETHER.description":"在所有玩家的[gold]抽牌堆[/gold]中加入{Cards:diff()}张具有[gold]连射[/gold]属性的[gold]狩猎[/gold]。",
+
+	"RARE-ANCIENT":"",
+
+	"TYPHON-ETERNAL_HUNT.title":"永恒狩猎",
+	"TYPHON-ETERNAL_HUNT.description":"造成{Damage:diff()}点伤害{Repeat:diff()}次。\n将你[gold]抽牌堆[/gold]中的一张牌变化为[gold]{IfUpgraded:show:永恒狩猎+|永恒狩猎}[/gold]。"
+}
