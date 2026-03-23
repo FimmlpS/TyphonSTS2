@@ -17,7 +17,8 @@ public class Shipping : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(1)
+        new CardsVar(1),
+        new DynamicVar("Improve",2)
     ];
 
     public Shipping() : base(0, CardType.Skill, CardRarity.Common, TargetType.None)
@@ -35,6 +36,31 @@ public class Shipping : AbstractTyphonCard
         cards.Reverse();
         foreach(CardModel cardModel in cards)
         {
+            decimal improveVal = DynamicVars["Improve"].BaseValue;
+            //damage
+            if (cardModel.DynamicVars.ContainsKey("CalculatedDamage"))
+            {
+                cardModel.DynamicVars.CalculatedDamage.BaseValue += improveVal;
+            }
+            else if(cardModel.DynamicVars.ContainsKey("Damage"))
+            {
+                cardModel.DynamicVars.Damage.BaseValue += improveVal;
+            }
+            else if(cardModel.DynamicVars.ContainsKey("OstyDamage"))
+            {
+                cardModel.DynamicVars.OstyDamage.BaseValue += improveVal;
+            }
+            //block
+            if(cardModel.DynamicVars.ContainsKey("CalculatedBlock"))
+            {
+                cardModel.DynamicVars.CalculatedBlock.BaseValue += improveVal;
+            }
+            else if(cardModel.DynamicVars.ContainsKey("Block"))
+            {
+                cardModel.DynamicVars.Block.BaseValue += improveVal;
+            }
+
+
             await CardPileCmd.Add(cardModel, PileType.Draw, CardPilePosition.Top);
         }
     }

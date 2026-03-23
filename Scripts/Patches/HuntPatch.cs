@@ -6,12 +6,11 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Helpers;
-using Typhon.Scripts.Powers.Buff;
+using Typhon.Scripts.Powers;
 
 namespace Typhon.Scripts.Patches;
 

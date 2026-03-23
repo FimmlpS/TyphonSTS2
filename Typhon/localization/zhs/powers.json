@@ -3,6 +3,34 @@
     "TYPHON-TRAUMA_POWER.description":"受到来自[gold]攻击[/gold]的伤害提升[blue]25[/blue]%。成为攻击牌目标后移除此效果。",
     "TYPHON-TRAUMA_POWER.SMARTdESCRIPTION":"受到来自[gold]攻击[/gold]的伤害提升[blue]{Amount}*25[/blue]%。成为攻击牌目标后移除此效果。",
 
+    "TYPHON-TIME_SHOCK_POWER.title":"时间冲击",
+    "TYPHON-TIME_SHOCK_POWER.description":"为你每回合抽到的第一张牌添加[gold]连射[/gold]。",
+    "TYPHON-TIME_SHOCK_POWER.IfUpgradedDescription":"为你每回合抽到的前{Amount}张牌添加[gold]连射[/gold]。",
+
     "TYPHON-COLLAPSE_POWER.title":"坍缩",
-    "TYPHON-COLLAPSE_POWER.description":"当坍缩层数不低于你的生命值时，获得[blue]2[/blue]种随机[gold]范式效果[/gold]。若不低于你的最大生命，你的[gold]范式效果[/gold]增强。"
+    "TYPHON-COLLAPSE_POWER.description":"当坍缩层数不低于你的生命值时，获得[blue]2[/blue]种随机[gold]范式效果[/gold]，之后每回合开始时再获得1种。\n若不低于你的最大生命，你的[gold]范式效果[/gold]增强。",
+
+    "TYPHON-DEQUANTIZATION_POWER.title":"范式：去量化",
+    "TYPHON-DEQUANTIZATION_POWER.description":"获得此效果时，使你打出的下一张攻击牌/技能牌/能力牌耗能分别变为0{energyPrefix:energyIcons(1)}。\n[gold]增强[/gold]：再生效2次。",
+
+    "TYPHON-SUBSTANTIAL_COLLAPSE_POWER.title":"范式：实质性坍缩",
+    "TYPHON-SUBSTANTIAL_COLLAPSE_POWER.description":"受到来自[gold]攻击[/gold]的伤害降低[blue]25[/blue]%。\n[gold]增强[/gold]：改为[blue]50[/blue]%。",
+
+    "TYPHON-NONLINEAR_MOVEMENT_POWER.title":"范式：非线性移动",
+    "TYPHON-NONLINEAR_MOVEMENT_POWER.description":"以[gold]单体敌人[/gold]为目标的牌造成的伤害提升[blue]50[/blue]%。\n[gold]增强[/gold]：改为[blue]100[/blue]%。",
+
+    "TYPHON-EMOTIONAL_ENTITY_POWER.title":"范式：情绪实体",
+    "TYPHON-EMOTIONAL_ENTITY_POWER.description":"",
+
+    "TYPHON-PANSOCIAL_PARADOX_POWER.title":"范式：泛社会悖论",
+    "TYPHON-PANSOCIAL_PARADOX_POWER.description":"",
+
+    "TYPHON-ABNORMAL_AIRPRESSURE_POWER.title":"范式：气压异常",
+    "TYPHON-ABNORMAL_AIRPRESSURE_POWER.description":"",
+
+    "TYPHON-TRIGGERING_INJURY_POWER.title":"范式：触发性损伤",
+    "TYPHON-TRIGGERING_INJURY_POWER.description":"",
+
+    "TYPHON-CONVERGENT_CONSUMPTION_POWER.title":"范式：趋同性消耗",
+    "TYPHON-CONVERGENT_CONSUMPTION_POWER.description":""
 }

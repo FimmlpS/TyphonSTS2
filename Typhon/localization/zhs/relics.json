@@ -1,5 +1,9 @@
 {
     "TYPHON-NATURAL_INCLUSION.title":"自然的包容",
     "TYPHON-NATURAL_INCLUSION.description":"战斗开始时，给予抽牌堆中随机一张技能牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
-    "TYPHON-NATURAL_INCLUSION.flavor":"……小小的箭囊底部，有一团雪融化后的潮湿痕迹"
+    "TYPHON-NATURAL_INCLUSION.flavor":"……小小的箭囊底部，有一团雪融化后的潮湿痕迹",
+
+    "TYPHON-COLLAPSE_SEED.title":"坍缩之种",
+    "TYPHON-COLLAPSE_SEED.description":"战斗开始时，你每已损失{HpLoss:diff()}点生命，获得1层[gold]坍缩[/gold]。",
+    "TYPHON-COLLAPSE_SEED.flavor":"……"
 }

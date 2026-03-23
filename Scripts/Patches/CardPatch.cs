@@ -17,6 +17,7 @@ namespace Typhon.Scripts.Patches;
 [HarmonyPatch(typeof(CombatHistory),nameof(CombatHistory.CardPlayStarted))]
 public class CardPlayedPatch
 {
+
     [HarmonyPostfix]
     public static void Postfix(CombatHistory __instance, CombatState combatState, CardPlay cardPlay)
     {

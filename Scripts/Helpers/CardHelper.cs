@@ -1,5 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using Typhon.Scripts.Enums;
@@ -81,6 +83,43 @@ public class CardHelper
         {
             modifiers.RemoveAll(m=>m is AlternateModifier);
             field.SetValue(card.EnergyCost, modifiers);
+        }
+    }
+
+    public static bool CanApplyContinue(CardModel cardModel)
+    {
+        if(cardModel.Type != CardType.Attack && cardModel.Type != CardType.Skill && cardModel.Type != CardType.Power)
+        {
+            return false;
+        }
+
+        if(cardModel.Keywords.Contains(TyphonKeywords.Continue) || cardModel.Keywords.Contains(TyphonKeywords.Alternate))
+        {
+            return false;
+        }
+
+        if(cardModel.EnergyCost.Canonical < 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static void ApplyContinueToCard(CardModel cardModel)
+    {
+        cardModel.AddKeyword(TyphonKeywords.Continue);
+        try
+        {
+            CardModel lastCard = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == cardModel.Owner)?.CardPlay.Card;
+            if (lastCard != null)
+            {
+                CostCharged(cardModel, lastCard);
+            }
+        }
+        catch
+        {
+            //wow
         }
     }
 }

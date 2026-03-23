@@ -1,15 +1,36 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
-using Typhon.Scripts.DynamicVars;
+using Typhon.Scripts.Enums;
 using Typhon.Scripts.Patches;
+using Typhon.Scripts.Powers;
 
 namespace Typhon.Scripts.Helpers;
 
 public class TyphonHelper
 {
+    private static List<PowerModel> paradigms = [
+        ModelDb.Power<DequantizationPower>(),
+        ModelDb.Power<SubstantialCollapsePower>(),
+        ModelDb.Power<NonlinearMovementPower>()
+    ];
+
+    public static List<PowerModel> GetUnappliedParadigms(Creature creature)
+    {
+        List<PowerModel> result = new List<PowerModel>();
+        foreach (PowerModel paradigm in paradigms)
+        {
+            if (!creature.HasPower(paradigm.Id))
+            {
+                //paradigm.AssertMutable();
+                result.Add(paradigm.ToMutable());
+            }
+        }
+        return result;
+    }
 
     public static void ApplyHuntToCard(CardModel cardModel, int val)
     {

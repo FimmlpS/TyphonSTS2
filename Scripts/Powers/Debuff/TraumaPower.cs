@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Typhon.Scripts.Powers.Buff;
+namespace Typhon.Scripts.Powers;
 
 public class TraumaPower : AbstractTyphonPower
 {

@@ -29,9 +29,15 @@
 	"TYPHON-DETERMINED_ROAD.description":"给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n给予{VulnerablePower:diff()}层[gold]易伤[/gold]。",
 
 	"TYPHON-SHIPPING.title":"行舟",
-	"TYPHON-SHIPPING.description":"丢弃{Cards:diff()}张手牌。\n将{Cards:diff()}张弃牌堆的牌放到抽牌堆顶。",
+	"TYPHON-SHIPPING.description":"丢弃{Cards:diff()}张手牌。\n将{Cards:diff()}张弃牌堆的牌放到抽牌堆顶，使其攻击和格挡值提升{Improve:diff()}点。",
+
+	"TYPHON-ELEGIAC_PRAYER.title":"挽祷",
+	"TYPHON-ELEGIAC_PRAYER.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n在本回合获得{DexterityPower:diff()}点[gold]敏捷[/gold]。",
 
 	"COMMON-UNCOMMON":"",
+
+	"TYPHON-BONE_ARROW.title":"骨箭",
+	"TYPHON-BONE_ARROW.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n造成{Damage:diff()}点伤害。\n抽{Cards:diff()}张牌。",
 
 	"TYPHON-TIME_SHOCK.title":"时间冲击",
 	"TYPHON-TIME_SHOCK.description":"给你每回合抽到的第一张牌添加[gold]连射[/gold]。{IfUpgraded:show:\n抽{Cards:diff()张牌。}|}",
@@ -39,7 +45,16 @@
 	"TYPHON-DRAW_ARROW.title":"抽箭",
 	"TYPHON-DRAW_ARROW.description":"将{Cards:diff()}张随机的攻击牌加入你的手牌。\n为这些牌添加[gold]连射[/gold]。",
 
+	"TYPHON-HEART_INQUIRY.title":"心灵叩问",
+	"TYPHON-HEART_INQUIRY.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n每当你抽到这张牌时，就抽{Cards:diff()}张牌。",
+
+	"TYPHON-REGRETFUL_MISTAKE.title":"失错残念",
+	"TYPHON-REGRETFUL_MISTAKE.description":"造成{Damage:diff()}点伤害。\n回合结束时手牌中每有一张[gold]攻击牌[/gold]，耗能减少1。",
+
 	"UNCOMMON-RARE":"",
+
+	"TYPHON-MONUMENT.title":"丰碑",
+	"TYPHON-MONUMENT.description":"失去{MaxHp:diff()}点最大生命。\n获得{CollapsePower:diff()}层[gold]坍缩[/gold]。",
 
 	"TYPHON-HUNT_TOGETHER.title":"联合狩猎",
 	"TYPHON-HUNT_TOGETHER.description":"在所有玩家的[gold]抽牌堆[/gold]中加入{Cards:diff()}张具有[gold]连射[/gold]属性的[gold]狩猎[/gold]。",
