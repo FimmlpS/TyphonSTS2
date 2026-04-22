@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using Typhon.Scripts.Enums;
 using Typhon.Scripts.Modifiers;
+using Typhon.Scripts.Patches;
 
 namespace Typhon.Scripts.Helpers;
 
@@ -121,5 +122,48 @@ public class CardHelper
         {
             //wow
         }
+    }
+
+    public static bool CanApplyAlternate(CardModel cardModel)
+    {
+        if(cardModel.Type != CardType.Attack && cardModel.Type != CardType.Skill && cardModel.Type != CardType.Power)
+        {
+            return false;
+        }
+
+        if(cardModel.Keywords.Contains(TyphonKeywords.Continue) || cardModel.Keywords.Contains(TyphonKeywords.Alternate))
+        {
+            return false;
+        }
+
+        if(cardModel.EnergyCost.Canonical < 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static void ApplyAlternateToCard(CardModel cardModel)
+    {
+        cardModel.AddKeyword(TyphonKeywords.Alternate);
+        try
+        {
+            CardModel lastCard = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == cardModel.Owner)?.CardPlay.Card;
+            if (lastCard != null)
+            {
+                CostCharged(cardModel, lastCard);
+            }
+        }
+        catch
+        {
+            //wow
+        }
+    }
+
+    //是否正在反射
+    public static bool IsAlternating(CardModel card)
+    {
+        return CardField.isAlternating.Get(card);
     }
 }

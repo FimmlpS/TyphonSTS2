@@ -16,4 +16,8 @@ public class TyphonKeywords
     [CustomEnum("ALTERNATE")]
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Alternate;
+
+    [CustomEnum("STARISH")]
+    [KeywordProperties(AutoKeywordPosition.After)]
+    public static CardKeyword Starish;
 }

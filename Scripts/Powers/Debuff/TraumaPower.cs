@@ -51,6 +51,8 @@ public class TraumaPower : AbstractTyphonPower
         if (cardPlay == internalData.cardPlayToModify) 
         {
             await PowerCmd.ModifyAmount(this, -internalData.amountWhenPlayStarted, null, null);
+            internalData.cardPlayToModify = null;
+            internalData.amountWhenPlayStarted = 0;
         }
     }
 

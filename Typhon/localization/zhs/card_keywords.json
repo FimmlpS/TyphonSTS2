@@ -6,5 +6,11 @@
     "TYPHON-CONTINUE.description":"如果与你打出的上一张牌类型[blue]相同[/blue]，耗能-1，打出后[gold]消耗[/gold]。",
 
     "TYPHON-ALTERNATE.title":"反射",
-    "TYPHON-ALTERNATE.description":"如果与你打出的上一张牌类型[blue]不同[/blue]，耗能+1，额外打出一次。"
+    "TYPHON-ALTERNATE.description":"如果与你打出的上一张牌类型[blue]不同[/blue]，耗能+1，额外打出一次。",
+
+    "TYPHON-STARISH.title":"愿星",
+    "TYPHON-STARISH.description":"下次打出时，将一张[gold]星愿[/gold]从你的抽牌堆，弃牌堆，消耗堆放入手牌。",
+
+    "TYPHON-CHASE.title":"追逐",
+    "TYPHON-CHASE.description":"在达成[gold]一定条件[/gold]时，对目标打出卡牌。"
 }

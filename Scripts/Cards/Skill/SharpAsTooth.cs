@@ -19,7 +19,7 @@ public class SharpAsTooth : AbstractTyphonCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new PowerVar<DexterityPower>(1),
-        new PowerVar<PlatingPower>(3)
+        new PowerVar<PlatingPower>(4)
     ];
 
     public SharpAsTooth() : base(0, CardType.Skill, CardRarity.Basic, TargetType.Self)
@@ -35,6 +35,7 @@ public class SharpAsTooth : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["PlatingPower"].UpgradeValueBy(1);
+        DynamicVars.Dexterity.UpgradeValueBy(1);
+        DynamicVars["PlatingPower"].UpgradeValueBy(3);
     }
 }

@@ -1,4 +1,5 @@
 using BaseLib.Extensions;
+using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -10,7 +11,7 @@ using Typhon.Scripts.Subscribers;
 
 namespace Typhon.Scripts.Powers;
 
-public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber
+public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber, IExtraAmountSubscriber
 {
     public override PowerType Type => PowerType.Buff;
 
@@ -20,6 +21,12 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber
 
     bool _deepered = false;
 
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        InvokeDisplayAmountChanged();
+        return base.AfterApplied(applier, cardSource);
+    }
+
     public bool Deepered()
     {
         return _deepered;
@@ -28,6 +35,17 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber
     public async Task OnParadigmDeeper()
     {
         _deepered = true;
+        InvokeDisplayAmountChanged();
+    }
+
+    public string GetExtraAmountText()
+    {
+        return _deepered ? "100%" : "50%";
+    }
+
+    public Color GetExtraAmountColor()
+    {
+        return _deepered ? new Color(255, 215, 0) : new Color(135, 206, 250);
     }
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)

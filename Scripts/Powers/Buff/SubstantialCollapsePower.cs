@@ -1,4 +1,5 @@
 using BaseLib.Extensions;
+using Godot;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models;
@@ -7,7 +8,7 @@ using Typhon.Scripts.Subscribers;
 
 namespace Typhon.Scripts.Powers;
 
-public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber
+public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber, IExtraAmountSubscriber
 {
     public override PowerType Type => PowerType.Buff;
 
@@ -22,9 +23,26 @@ public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber
         return _deepered;
     }
 
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        InvokeDisplayAmountChanged();
+        return base.AfterApplied(applier, cardSource);
+    }
+
+    public string GetExtraAmountText()
+    {
+        return _deepered ? "50%" : "25%";
+    }
+
+    public Color GetExtraAmountColor()
+    {
+        return _deepered ? new Color(255, 215, 0) : new Color(135, 206, 250);
+    }
+
     public async Task OnParadigmDeeper()
     {
         _deepered = true;
+        InvokeDisplayAmountChanged();
     }
     
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)

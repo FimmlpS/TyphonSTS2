@@ -1,8 +1,9 @@
-using MegaCrit.Sts2.Core.Commands;
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 using Typhon.Scripts.Subscribers;
 
 namespace Typhon.Scripts.Powers;
@@ -13,19 +14,37 @@ public class DequantizationPower : AbstractTyphonPower, IParadigmSubscriber
 
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
-    {
-        await OnTriggerOnce();
-    }
-
-    private async Task OnTriggerOnce()
-    {
-        await PowerCmd.Apply<FreeAttackPower>(Owner, 1m, Owner, null);
-        await PowerCmd.Apply<FreeSkillPower>(Owner, 1m, Owner, null);
-        await PowerCmd.Apply<FreePowerPower>(Owner, 1m, Owner, null);
-    }  
-
     bool _deepered = false;
+
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if(target != Owner)
+        {
+            return 0m;
+        }
+
+        if (!props.IsPoweredAttack_())
+        {
+            return 0m;
+        }
+
+        if(dealer != null && (dealer.HasPower<StrengthPower>()||target.HasPower<StranglePower>()))
+        {
+            StrengthPower s = dealer.GetPower<StrengthPower>();
+            int delAmt = 0;
+            if (s?.Amount > 0)
+            {
+                delAmt = -s.Amount;
+            }
+            StrengthPower us = target.GetPower<StrengthPower>();
+            if(Deepered() && us?.Amount > 0)
+            {
+                delAmt -= us.Amount;
+            }
+            return delAmt;
+        }
+        return 0m;
+    }
 
     public bool Deepered()
     {
@@ -35,7 +54,6 @@ public class DequantizationPower : AbstractTyphonPower, IParadigmSubscriber
     public async Task OnParadigmDeeper()
     {
         _deepered = true;
-        await OnTriggerOnce();
-        await OnTriggerOnce();
+        InvokeDisplayAmountChanged();
     }
 }

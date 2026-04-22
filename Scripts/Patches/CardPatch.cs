@@ -1,3 +1,4 @@
+using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History;
@@ -9,8 +10,14 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Typhon.Scripts.Enums;
 using Typhon.Scripts.Helpers;
+using Typhon.Scripts.Powers;
 
 namespace Typhon.Scripts.Patches;
+
+public class CardField
+{
+    public static SpireField<CardModel, bool> isAlternating = new (()=>false);
+}
 
 //等BaseLib.Hook.Modifier更新后remake
 //连射&反射（耗能）
@@ -110,7 +117,7 @@ public class PlayCountModifyPatch
     public static void Postfix(ref int __result, CombatState combatState, CardModel card, int playCount, Creature? target, out List<AbstractModel> modifyingModels, ref List<AbstractModel> __state)
     {
         modifyingModels = __state ?? new List<AbstractModel>();
-
+        CardField.isAlternating.Set(card,false);
         if (card.Owner != null)
         {
             bool extra = false;
@@ -133,7 +140,21 @@ public class PlayCountModifyPatch
             }
             if (extra)
             {
-                __result++;
+                int extraAmount = 1;
+                AlternateMorePower power = card.Owner.Creature.GetPower<AlternateMorePower>();
+                if(power != null)
+                {
+                    int amount = power.Amount;
+                    if (amount > 0)
+                    {
+                        power.ReadyToReduce(amount);
+                        extraAmount += amount;
+                        modifyingModels.Add(power);
+                    }
+                }
+
+                CardField.isAlternating.Set(card,true);
+                __result+=extraAmount;
             }
         }
     }

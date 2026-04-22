@@ -2,8 +2,6 @@ using BaseLib.Utils;
 using Typhon.Scripts.Pools;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using Typhon.Scripts.Enums;
-using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Commands;
@@ -14,10 +12,6 @@ namespace Typhon.Scripts.Cards.Skill;
 [Pool(typeof(TyphonCardPool))]
 public class HeartInquiry : AbstractTyphonCard
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromKeyword(TyphonKeywords.Continue)
-    ];
-
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(11, ValueProp.Move),
         new CardsVar(1)

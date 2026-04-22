@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
-using Typhon.Scripts.Enums;
+using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Patches;
 using Typhon.Scripts.Powers;
 
@@ -15,7 +15,12 @@ public class TyphonHelper
     private static List<PowerModel> paradigms = [
         ModelDb.Power<DequantizationPower>(),
         ModelDb.Power<SubstantialCollapsePower>(),
-        ModelDb.Power<NonlinearMovementPower>()
+        ModelDb.Power<NonlinearMovementPower>(),
+        ModelDb.Power<EmotionalEntityPower>(),
+        ModelDb.Power<PansocialParadoxPower>(),
+        ModelDb.Power<AbnormalAirpressurePower>(),
+        ModelDb.Power<TriggeringInjuryPower>(),
+        ModelDb.Power<ConvergentConsumptionPower>()
     ];
 
     public static List<PowerModel> GetUnappliedParadigms(Creature creature)
@@ -38,8 +43,11 @@ public class TyphonHelper
         {
             int huntNumber = HuntField.GetHuntNumber(cardModel)+val;
             HuntField.SetHuntNumber(cardModel,huntNumber);
-            // DynamicVar h = cardModel.DynamicVars[HuntVar.HuntDynamicName];
-            // h?.UpgradeValueBy(val);
+            // if (cardModel.DynamicVars.ContainsKey(HuntVar.HuntDynamicName))
+            // {
+            //     cardModel.DynamicVars[HuntVar.HuntDynamicName].BaseValue += val;
+            // }
+
             try{
                 NCard.FindOnTable(cardModel)?.UpdateVisuals(cardModel.Pile.Type, CardPreviewMode.Normal);
             }
