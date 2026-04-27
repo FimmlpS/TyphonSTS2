@@ -43,8 +43,8 @@ public class ResidualShadow : AbstractTyphonCard
         }
         if (count > 0)
         {
-            await PowerCmd.Apply<ResidualStrengthPower>(Owner.Creature, count, Owner.Creature, this);
-            await PowerCmd.Apply<ResidualDexterityPower>(Owner.Creature, count, Owner.Creature, this);
+            await PowerCmd.Apply<ResidualStrengthPower>(choiceContext,Owner.Creature, count, Owner.Creature, this);
+            await PowerCmd.Apply<ResidualDexterityPower>(choiceContext,Owner.Creature, count, Owner.Creature, this);
         }
     }
 

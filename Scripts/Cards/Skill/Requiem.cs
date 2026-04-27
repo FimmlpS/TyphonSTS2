@@ -44,7 +44,7 @@ public class Requiem : AbstractTyphonCard
                 {
                     copy.EnergyCost.SetThisTurn(0);
                 }
-                await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Hand, addedByPlayer: true);
+                await CardPileCmd.AddGeneratedCardToCombat(copy, PileType.Hand, Owner);
             }
            
         }

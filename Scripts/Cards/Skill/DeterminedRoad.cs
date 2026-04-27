@@ -30,8 +30,8 @@ public class DeterminedRoad : AbstractTyphonCard
     {
         if (cardPlay.Target != null)
         {
-            await PowerCmd.Apply<WeakPower>(cardPlay.Target, DynamicVars.Weak.IntValue, Owner.Creature, this);
-            await PowerCmd.Apply<VulnerablePower>(cardPlay.Target, DynamicVars.Vulnerable.IntValue, Owner.Creature, this);
+            await PowerCmd.Apply<WeakPower>(choiceContext,cardPlay.Target, DynamicVars.Weak.IntValue, Owner.Creature, this);
+            await PowerCmd.Apply<VulnerablePower>(choiceContext,cardPlay.Target, DynamicVars.Vulnerable.IntValue, Owner.Creature, this);
         }
     }
 

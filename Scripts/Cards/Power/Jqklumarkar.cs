@@ -22,7 +22,7 @@ public class Jqklumarkar : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<JqklumarkarPower>(Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<JqklumarkarPower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

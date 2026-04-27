@@ -37,7 +37,7 @@ public class ElegiacPrayer : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-        await PowerCmd.Apply<ElegiacPrayerPower>(Owner.Creature, DynamicVars.Dexterity.BaseValue, Owner.Creature, this); 
+        await PowerCmd.Apply<ElegiacPrayerPower>(choiceContext,Owner.Creature, DynamicVars.Dexterity.BaseValue, Owner.Creature, this); 
     }
 
     protected override void OnUpgrade()

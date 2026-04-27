@@ -36,8 +36,8 @@ public class Nightmare : AbstractTyphonCard
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await PowerCmd.Apply<VigorPower>(cardPlay.Target, vigorAmt, Owner.Creature, this);
-        await PowerCmd.Apply<TraumaPower>(cardPlay.Target,traumaAmt,Owner.Creature,this);
+        await PowerCmd.Apply<VigorPower>(choiceContext,cardPlay.Target, vigorAmt, Owner.Creature, this);
+        await PowerCmd.Apply<TraumaPower>(choiceContext,cardPlay.Target,traumaAmt,Owner.Creature,this);
     }
 
     protected override void OnUpgrade()

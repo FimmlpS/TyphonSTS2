@@ -29,8 +29,8 @@ public class Decay : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DexterityPower>(Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
-        await PowerCmd.Apply<StrengthPower>(Owner.Creature, DynamicVars.Strength.IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<StrengthPower>(choiceContext,Owner.Creature, DynamicVars.Strength.IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

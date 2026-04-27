@@ -28,7 +28,7 @@ public class TimeShock : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<TimeShockPower>(Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<TimeShockPower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
         if (IsUpgraded)
         {
             await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);

@@ -30,11 +30,11 @@ public class Discord : AbstractTyphonCard
     {
         if (playTimes < 6)
         {
-            await PowerCmd.Apply<StrengthPower>(Owner.Creature, 1, Owner.Creature, this);
+            await PowerCmd.Apply<StrengthPower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
         }
         if (playTimes < 5)
         {
-            await PowerCmd.Apply<DexterityPower>(Owner.Creature, 1, Owner.Creature, this);
+            await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
         }
         if (playTimes < 4)
         {
@@ -42,11 +42,11 @@ public class Discord : AbstractTyphonCard
         }
         if (playTimes < 3)
         {
-            await PowerCmd.Apply<StrengthPower>(Owner.Creature, -1, Owner.Creature, this);
+            await PowerCmd.Apply<StrengthPower>(choiceContext,Owner.Creature, -1, Owner.Creature, this);
         }
         if (playTimes < 2)
         {
-            await PowerCmd.Apply<DexterityPower>(Owner.Creature, -1, Owner.Creature, this);
+            await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, -1, Owner.Creature, this);
         }
         if (playTimes < 1)
         {

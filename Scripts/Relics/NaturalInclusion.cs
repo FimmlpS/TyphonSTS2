@@ -35,7 +35,7 @@ public class NaturalInclusion : CustomRelicModel
     // 大图标
     protected override string BigIconPath => $"res://Typhon/images/relic/{Id.Entry.ToLowerInvariant()}.png";
 
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
     {
         if (side == Owner.Creature.Side && combatState.RoundNumber <= 1)
         {

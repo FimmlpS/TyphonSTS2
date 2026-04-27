@@ -53,7 +53,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
         if(side == Owner.Side)
         {
             Flash();
-            await PowerCmd.Apply<CollapsePower>(Owner,Amount,Owner,null);
+            await PowerCmd.Apply<CollapsePower>(choiceContext,Owner,Amount,Owner,null);
         }
     }
 

@@ -34,7 +34,7 @@ public class Once : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue,Owner);
-        await PowerCmd.Apply<CollapsePower>(Owner.Creature, DynamicVars["CollapsePower"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<CollapsePower>(choiceContext,Owner.Creature, DynamicVars["CollapsePower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

@@ -50,7 +50,7 @@ public class TraumaPower : AbstractTyphonPower
         Data internalData = GetInternalData<Data>();
         if (cardPlay == internalData.cardPlayToModify) 
         {
-            await PowerCmd.ModifyAmount(this, -internalData.amountWhenPlayStarted, null, null);
+            await PowerCmd.ModifyAmount(context, this, -internalData.amountWhenPlayStarted, null, null);
             internalData.cardPlayToModify = null;
             internalData.amountWhenPlayStarted = 0;
         }

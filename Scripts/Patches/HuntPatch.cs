@@ -2,8 +2,11 @@ using System.Reflection;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -120,13 +123,14 @@ public class HuntDrawnPatch
                 if (creature != null)
                 {
                     PowerModel weak = creature.GetPower<WeakPower>();
+                    PlayerChoiceContext context = new HookPlayerChoiceContext(__instance.Owner,LocalContext.NetId.Value,GameActionType.Combat);
                     if (weak == null)
                     {
-                        await PowerCmd.Apply<WeakPower>([creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        await PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                     else
                     {
-                        await PowerCmd.Apply<TraumaPower>([creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        await PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                 }
             };

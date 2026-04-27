@@ -21,7 +21,7 @@ public class PolarizedLightPower : AbstractTyphonPower
         if(Owner.IsPlayer && player == Owner.Player)
         {
             Flash();
-            await PowerCmd.Apply<AlternateMorePower>(Owner, Amount, Owner, null);
+            await PowerCmd.Apply<AlternateMorePower>(choiceContext,Owner, Amount, Owner, null);
         }
     }
 }

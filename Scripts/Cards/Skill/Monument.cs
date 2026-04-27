@@ -33,7 +33,7 @@ public class Monument : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.LoseMaxHp(choiceContext, Owner.Creature, DynamicVars.MaxHp.BaseValue, isFromCard: true);
-        await PowerCmd.Apply<CollapsePower>(Owner.Creature, DynamicVars["CollapsePower"].BaseValue, Owner.Creature, this, false);
+        await PowerCmd.Apply<CollapsePower>(choiceContext,Owner.Creature, DynamicVars["CollapsePower"].BaseValue, Owner.Creature, this, false);
     }
 
     protected override void OnUpgrade()

@@ -22,7 +22,7 @@ public class Vast : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<BeforeVastPower>(Owner.Creature, DynamicVars["Turns"].BaseValue, Owner.Creature,this);
+        await PowerCmd.Apply<BeforeVastPower>(choiceContext,Owner.Creature, DynamicVars["Turns"].BaseValue, Owner.Creature,this);
     }
 
     protected override void OnUpgrade()

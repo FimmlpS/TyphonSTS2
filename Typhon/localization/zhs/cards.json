@@ -47,9 +47,6 @@
 	"TYPHON-WEAVING_WEB.title":"织网",
 	"TYPHON-WEAVING_WEB.description":"获得等同你[gold]敏捷[/gold]绝对值{IfUpgraded:show:2倍|}的[gold]覆甲[/gold]。",
 
-	"TYPHON-SEEK_ORIGIN.title":"觅源",
-	"TYPHON-SEEK_ORIGIN.description":"",
-
 	"COMMON-UNCOMMON":"",
 
 	"TYPHON-DIVINE.title":"占卜",
@@ -118,8 +115,27 @@
 	"TYPHON-UNDO2.description":"造成{Damage:diff()}点伤害。\n向目标敌人[gold]追逐[/gold]{Cards:diff()}张[gold]打击[/gold]，每当其攻击后执行。",
 
 	"TYPHON-REQUIEM.title":"安魂曲",
-	"TYPHON-REQUIEM.description":"选择一名玩家，从其本回合打出过的牌中选择一张复制到手牌。{IfUpgraded:show:在本回合可以免费打出。}",
+	"TYPHON-REQUIEM.description":"选择一名玩家，从其本回合打出过的牌中选择一张复制到手牌。{IfUpgraded:show:在本回合可以免费打出。|}",
 	"TYPHON-REQUIEM.selectionScreenPrompt":"选择一张牌进行复制",
+
+	"TYPHON-CAUTION.title":"告诫",
+	"TYPHON-CAUTION.description":"每当你获得或失去一种效果时，对随机敌人造成{CautionPower:diff()}点伤害。",
+
+	"TYPHON-SEEK_ORIGIN.title":"觅源",
+	"TYPHON-SEEK_ORIGIN.description":"从弃牌堆选择{Cards:diff()}张牌放入[gold]手牌[/gold]，为其添加[gold]保留[/gold]。",
+	"TYPHON-SEEK_ORIGIN.selectionScreenPrompt":"选择{Cards:diff()}张牌放入手牌并添加[gold]保留[/gold]",
+
+	"TYPHON-TO_THE_WILDER.title":"逸向荒茫",
+	"TYPHON-TO_THE_WILDER.description":"抽{CalculatedCards:diff()}张牌。\n你在本回合每使用过{energyPrefix:energyIcons(1)}，就少抽一张牌。",
+
+	"TYPHON-HOPEFUL.title":"希望",
+	"TYPHON-HOPEFUL.description":"获得等同于你本场战斗失去的生命值{IfUpgraded:show:两倍|}的[gold]格挡[/gold]。{InCombat:\n（获得{CalculatedBlock:diff()}点[gold]格挡[/gold]）|}",
+
+	"TYPHON-PENETRATING_ARROW.title":"贯穿之矢",
+	"TYPHON-PENETRATING_ARROW.description":"你的[gold]消耗牌堆[/gold]中每有一张[gold]连射[/gold]牌，就对所有敌人造成{Damage:diff()}点伤害。{InCombat:\n（命中{CalculatedHits:diff()}次）|}",
+
+	"TYPHON-COLD_PROTECTION.title":"御寒措施todo",
+	"TYPHON-COLD_PROTECTION.description":"每当你失去格挡或生命时，获得等同于失去量50％的[gold]格挡[/gold]。",
 
 	"UNCOMMON-RARE":"",
 
@@ -165,6 +181,9 @@
 	"TYPHON-ANMAS_LOVE.title":"安玛的爱",
 	"TYPHON-ANMAS_LOVE.description":"重复直至能量为0：\n失去{energyPrefix:energyIcons(1)}并选择抽牌堆中一张牌[gold]消耗[/gold]，获得等同其耗能的{energyPrefix:energyIcons(1)}。",
 	"TYPHON-ANMAS_LOVE.selectionScreenPrompt":"选择一张牌消耗",
+
+	"TYPHON-MORTAL_EYE.title":"余我枯朽的眼",
+	"TYPHON-MORTAL_EYE.description":"为你抽到的每[blue]第5张牌[/blue]添加[gold]狩猎[/gold]，并立即触发它的效果。",
 
 	"RARE-ANCIENT":"",
 

@@ -30,7 +30,7 @@ public class Counter : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-        await PowerCmd.Apply<AlternateMorePower>(Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<AlternateMorePower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

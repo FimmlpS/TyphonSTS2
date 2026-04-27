@@ -41,7 +41,7 @@ public class DimensionalMapping : AbstractTyphonCard
         AttackCommand attackCommand = await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await PowerCmd.Apply<CollapsePower>(Owner.Creature, attackCommand.Results.Sum((DamageResult r) => r.TotalDamage), base.Owner.Creature, this);
+        await PowerCmd.Apply<CollapsePower>(choiceContext,Owner.Creature, attackCommand.Results.Sum((DamageResult r) => r.TotalDamage), base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

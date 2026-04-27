@@ -15,7 +15,7 @@ public class TimeShockPower : AbstractTyphonPower
 
     private int triggeredThisTurn = 0;
 
-    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
     {
         if(side == CombatSide.Player)
         {

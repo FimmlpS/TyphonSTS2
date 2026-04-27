@@ -35,7 +35,7 @@ public class WeavingWeb : AbstractTyphonCard
         }
         if (abs > 0)
         {
-            await PowerCmd.Apply<PlatingPower>(Owner.Creature, abs, Owner.Creature, this);
+            await PowerCmd.Apply<PlatingPower>(choiceContext,Owner.Creature, abs, Owner.Creature, this);
         }
     }
 

@@ -26,6 +26,14 @@
 	"TYPHON-WINE_AND_SIX_HOURS_POWER.description":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]，为其[purple]附魔：沉眠精华[/purple]。",
     "TYPHON-WINE_AND_SIX_HOURS_POWER.smartDescription":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]{Amount}次，为其[purple]附魔：沉眠精华[/purple]。",
 
+    "TYPHON-CAUTION_POWER.title":"告诫",
+    "TYPHON-CAUTION_POWER.description":"每当你获得或失去一种效果时，对随机敌人造成伤害。",
+    "TYPHON-CAUTION_POWER.smartDescription":"每当你获得或失去一种效果时，对随机敌人造成[blue]{Amount}[/blue]点伤害。",
+
+    "TYPHON-MORTAL_EYE_POWER.title":"余我枯朽的眼",
+    "TYPHON-MORTAL_EYE_POWER.description":"为你抽到的每[blue]第5张牌[/blue]添加[gold]狩猎[/gold]，并立即触发它的效果。",
+    "TYPHON-MORTAL_EYE_POWER.smartDescription":"为你抽到的每[blue]第5张牌[/blue]添加[gold]狩猎[/gold]{Amount}次，并立即触发它的效果。",
+
     "TYPHON-JQKLUMARKAR_POWER.title":"银凇止境",
     "TYPHON-JQKLUMARKAR_POWER.description":"每当你打出牌时，获得1点[gold]格挡[/gold]。此前每连续打出过一张类型相同的牌，就额外获得1点。",
     "TYPHON-JQKLUMARKAR_POWER.smartDescription":"每当你打出牌时，获得{Amount}点[gold]格挡[/gold]。此前每连续打出过一张类型相同的牌，就额外获得1点。",

@@ -51,7 +51,7 @@ public class FlutteringWind : AbstractTyphonCard
             .WithNoAttackerAnim()
             .Execute(choiceContext);
 
-            await PowerCmd.Apply<FlutteringArrowPower>(Owner.Creature,DynamicVars.ExtraDamage.BaseValue,Owner.Creature,this);
+            await PowerCmd.Apply<FlutteringArrowPower>(choiceContext,Owner.Creature,DynamicVars.ExtraDamage.BaseValue,Owner.Creature,this);
         } 
     }
 

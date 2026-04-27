@@ -32,7 +32,7 @@ public class TriggeringInjuryPower : AbstractTyphonPower, IParadigmSubscriber
         }
     }
 
-    public override async Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         if(power.Owner == Owner && power is CollapsePower)
         {
@@ -54,7 +54,7 @@ public class TriggeringInjuryPower : AbstractTyphonPower, IParadigmSubscriber
         if(damageAmount>0){
             try
             {
-                CombatState combatState = Owner.CombatState;
+                ICombatState combatState = Owner.CombatState;
                 if (combatState != null && Owner.IsPlayer)
                 {
                     Flash();

@@ -27,7 +27,7 @@ public class FlowingShadowForm : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<FlowingShadowFormPower>(Owner.Creature, DynamicVars["FlowingShadowFormPower"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<FlowingShadowFormPower>(choiceContext,Owner.Creature, DynamicVars["FlowingShadowFormPower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

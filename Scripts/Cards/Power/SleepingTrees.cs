@@ -27,7 +27,7 @@ public class SleepingTrees : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<SleepingTreesPower>(Owner.Creature, DynamicVars["SleepingTreesPower"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<SleepingTreesPower>(choiceContext,Owner.Creature, DynamicVars["SleepingTreesPower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

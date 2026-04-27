@@ -33,7 +33,7 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        GetInternalData<Data>().cardsPlayedThisTurn = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) => e.CardPlay.Card.Type == CardType.Attack && e.CardPlay.Card.Owner.Creature == base.Owner && e.HappenedThisTurn(base.CombatState));
+        GetInternalData<Data>().cardsPlayedThisTurn = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) =>  e.CardPlay.Card.Owner.Creature == base.Owner && e.HappenedThisTurn(base.CombatState));
         InvokeDisplayAmountChanged();
         return Task.CompletedTask;
     }
@@ -52,7 +52,7 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
             for (int i = 0; i < base.Amount; i++)
             {
                 CardModel card = cardPlay.Card.CreateClone();
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, addedByPlayer: true);
+                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner.Player);
                 CardCmd.Enchant<SlumberingEssence>(card,1);
             }
         }

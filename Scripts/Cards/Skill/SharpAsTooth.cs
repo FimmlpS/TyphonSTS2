@@ -29,8 +29,8 @@ public class SharpAsTooth : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DexterityPower>(Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
-        await PowerCmd.Apply<PlatingPower>(Owner.Creature, DynamicVars["PlatingPower"].IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<PlatingPower>(choiceContext,Owner.Creature, DynamicVars["PlatingPower"].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

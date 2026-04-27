@@ -1,5 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Extensions;
@@ -23,12 +25,12 @@ public class CollapsePower : AbstractTyphonPower
         return Amount >= Owner.MaxHp;
     }
 
-    public async Task OnceApply()
+    public async Task OnceApply(PlayerChoiceContext choiceContext)
     {
         if(!_onceApplied && Amount >= Owner.CurrentHp)
         {
             _onceApplied = true;
-            await ApplyParadigm(2);
+            await ApplyParadigm(choiceContext,2);
         }
         else
         {
@@ -36,7 +38,7 @@ public class CollapsePower : AbstractTyphonPower
         }
     }
 
-    public async Task ApplyParadigm(int count)
+    public async Task ApplyParadigm(PlayerChoiceContext choiceContext,int count)
     {
         List<PowerModel> paradigmsToApply = TyphonHelper.GetUnappliedParadigms(Owner);
         if (Owner.CombatState != null)
@@ -46,7 +48,7 @@ public class CollapsePower : AbstractTyphonPower
         }
         for(int i =0;i<count && i < paradigmsToApply.Count; i++)
         {
-            await PowerCmd.Apply(paradigmsToApply[i], Owner, 1m, Owner, null);
+            await PowerCmd.Apply(choiceContext,paradigmsToApply[i], Owner, 1m, Owner, null);
         }
     }
 
@@ -54,13 +56,14 @@ public class CollapsePower : AbstractTyphonPower
     {
         if(Amount >= Owner.CurrentHp)
         {
-            await ApplyParadigm(1);
+            await ApplyParadigm(choiceContext,1);
         }
     }
 
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        await OnceApply();
+        PlayerChoiceContext context = new HookPlayerChoiceContext(Owner.Player,LocalContext.NetId.Value,GameActionType.Combat);
+        await OnceApply(context);
 
         if (DeeperCurrent())
         {
@@ -75,7 +78,8 @@ public class CollapsePower : AbstractTyphonPower
             return;
         }
 
-        await OnceApply();
+        PlayerChoiceContext context = new HookPlayerChoiceContext(Owner.Player,LocalContext.NetId.Value,GameActionType.Combat);
+        await OnceApply(context);
 
         if (DeeperCurrent())
         {
@@ -83,11 +87,11 @@ public class CollapsePower : AbstractTyphonPower
         }
     }
 
-    public override async Task AfterPowerAmountChanged(PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
         if(power == this)
         {
-            await OnceApply();
+            await OnceApply(choiceContext);
 
             if (DeeperCurrent())
             {

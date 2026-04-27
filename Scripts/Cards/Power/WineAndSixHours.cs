@@ -26,7 +26,7 @@ public class WineAndSixHours : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<WineAndSixHoursPower>(Owner.Creature, DynamicVars["WineAndSixHoursPower"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<WineAndSixHoursPower>(choiceContext,Owner.Creature, DynamicVars["WineAndSixHoursPower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

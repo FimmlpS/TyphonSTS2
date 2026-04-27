@@ -22,7 +22,7 @@ public class ConvergentConsumptionPower
 
     bool triggered = false;
 
-    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, CombatState combatState)
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
     {
         if(side == CombatSide.Player)
         {
@@ -39,7 +39,7 @@ public class ConvergentConsumptionPower
             {
                 triggered = true;
                 int amt = _deepered?2:1;
-                await PowerCmd.Apply<StrengthPower>(Owner, amt, Owner, null);
+                await PowerCmd.Apply<StrengthPower>(choiceContext,Owner, amt, Owner, null);
             }
         }
     }
