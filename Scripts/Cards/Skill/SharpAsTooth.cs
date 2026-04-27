@@ -12,6 +12,10 @@ namespace Typhon.Scripts.Cards.Skill;
 [Pool(typeof(TyphonCardPool))]
 public class SharpAsTooth : AbstractTyphonCard
 {
+    override public IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust
+    ];
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<DexterityPower>(),
         HoverTipFactory.FromPower<PlatingPower>()
@@ -22,7 +26,7 @@ public class SharpAsTooth : AbstractTyphonCard
         new PowerVar<PlatingPower>(4)
     ];
 
-    public SharpAsTooth() : base(0, CardType.Skill, CardRarity.Basic, TargetType.Self)
+    public SharpAsTooth() : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
     {
         
     }

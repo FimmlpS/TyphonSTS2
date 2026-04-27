@@ -15,14 +15,13 @@ namespace Typhon.Scripts.Cards.Skill;
 public class ToTheWilder : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-       new CalculationBaseVar(0m),
-        new CalculationExtraVar(1m),
+        new CalculationBaseVar(2m),
+        new CalculationExtraVar(-1m),
         new CalculatedVar("CalculatedCards").WithMultiplier(delegate(CardModel card, Creature? _)
         {
-            int baseDrawn = card.IsUpgraded?3:2;
             if (card.Pile == null)
             {
-                return baseDrawn;
+                return 0;
             }
             int num = (from e in CombatManager.Instance.History.Entries.OfType<EnergySpentEntry>()
                 where e.HappenedThisTurn(card.CombatState) && e.Actor.Player == card.Owner
@@ -31,7 +30,7 @@ public class ToTheWilder : AbstractTyphonCard
             {
                 num -= card.EnergyCost.GetWithModifiers(CostModifiers.All);
             }
-            return Math.Max(0, baseDrawn - num);
+            return num;
         })
     ];
 
@@ -47,6 +46,6 @@ public class ToTheWilder : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-
+        DynamicVars.CalculationBase.UpgradeValueBy(1m);
     }
 }

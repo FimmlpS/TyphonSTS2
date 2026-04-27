@@ -108,11 +108,11 @@
 	"TYPHON-WINE_AND_SIX_HOURS.title":"酒与六小时的梦",
 	"TYPHON-WINE_AND_SIX_HOURS.description":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]，为其[purple]附魔：沉眠精华[/purple]。",
 
-	"TYPHON-UNDO1.title":"",
-	"TYPHON-UNDO1.description":"造成{Damage:diff()}点伤害。\n向目标敌人[gold]追逐[/gold]{Cards:diff()}张[gold]打击[/gold]，每当其攻击后打出一张。",
+	"TYPHON-CHASE_FATE.title":"命运追逐",
+	"TYPHON-CHASE_FATE.description":"获得{Energy:energyIcons()}。\n[gold]追逐[/gold]：当你洗牌时。",
 
-	"TYPHON-UNDO2.title":"",
-	"TYPHON-UNDO2.description":"造成{Damage:diff()}点伤害。\n向目标敌人[gold]追逐[/gold]{Cards:diff()}张[gold]打击[/gold]，每当其攻击后执行。",
+	"TYPHON-FINAL_ELIMINATE.title":"残灭",
+	"TYPHON-FINAL_ELIMINATE.description":"造成{Damage:diff()}点伤害。\n给予{ConstrictPower:diff()}层[gold]缠绕[/gold]。\n[gold]追逐[/gold]：使用最后的{energyPrefix:energyIcons(1)}时。",
 
 	"TYPHON-REQUIEM.title":"安魂曲",
 	"TYPHON-REQUIEM.description":"选择一名玩家，从其本回合打出过的牌中选择一张复制到手牌。{IfUpgraded:show:在本回合可以免费打出。|}",

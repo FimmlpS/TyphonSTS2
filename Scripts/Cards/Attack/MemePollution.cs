@@ -50,7 +50,7 @@ public class MemePollution : AbstractTyphonCard
             if (PileType.Hand.GetPile(Owner).Cards.Contains(this))
             {
                 CardModel mp = CombatState.CreateCard<MemePollution>(Owner);
-                await CardPileCmd.AddGeneratedCardToCombat(mp, PileType.Hand, true);
+                await CardPileCmd.AddGeneratedCardToCombat(mp, PileType.Hand, Owner);
                 if (IsUpgraded)
                 {
                     CardCmd.Upgrade(mp);

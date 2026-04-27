@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://df40djrgubbs7"
+path="res://.godot/imported/build_char_2012_typhon.atlas-c2e325573471db30144f5b42db8daad8.spatlas"
+
+[deps]
+
+source_file="res://Typhon/images/char/defaultBuild/build_char_2012_typhon.atlas"
+dest_files=["res://.godot/imported/build_char_2012_typhon.atlas-c2e325573471db30144f5b42db8daad8.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

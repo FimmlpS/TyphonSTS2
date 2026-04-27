@@ -53,7 +53,10 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
             {
                 CardModel card = cardPlay.Card.CreateClone();
                 await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner.Player);
-                CardCmd.Enchant<SlumberingEssence>(card,1);
+                if(card.Enchantment == null)
+                {
+                    CardCmd.Enchant<SlumberingEssence>(card,1);
+                }
             }
         }
         InvokeDisplayAmountChanged();

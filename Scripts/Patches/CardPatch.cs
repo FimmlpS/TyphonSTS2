@@ -5,9 +5,11 @@ using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Random;
 using Typhon.Scripts.Enums;
 using Typhon.Scripts.Helpers;
 using Typhon.Scripts.Powers;
@@ -17,6 +19,24 @@ namespace Typhon.Scripts.Patches;
 public class CardField
 {
     public static SpireField<CardModel, bool> isAlternating = new (()=>false);
+}
+
+//追逐初始消耗
+[HarmonyPatch(typeof(Player),nameof(Player.PopulateCombatState))]
+public class ChaseExhaustPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(Player __instance, Rng rng, CombatState state)
+    {
+        CardPile pile = PileType.Draw.GetPile(__instance);
+        CardPile exhaustPile = PileType.Exhaust.GetPile(__instance);
+        List<CardModel> list = pile.Cards.Where((CardModel c) => c.Keywords.Contains(TyphonKeywords.Chase)).ToList();
+        foreach (CardModel item in list)
+        {
+            pile.RemoveInternal(item);
+            exhaustPile.AddInternal(item);
+        }
+    }
 }
 
 //等BaseLib.Hook.Modifier更新后remake

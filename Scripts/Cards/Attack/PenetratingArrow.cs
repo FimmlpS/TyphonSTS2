@@ -25,7 +25,7 @@ public class PenetratingArrow : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(14,ValueProp.Move),
+        new DamageVar(8,ValueProp.Move),
         new CalculationBaseVar(0m),
         new CalculationExtraVar(1m),
         new CalculatedVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => PileType.Exhaust.GetPile(card.Owner).Cards.Count(c => c.Keywords.Contains(TyphonKeywords.Continue)))

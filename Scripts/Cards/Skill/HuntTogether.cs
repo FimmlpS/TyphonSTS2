@@ -39,7 +39,7 @@ public class HuntTogether : AbstractTyphonCard
         foreach (Creature creature in enumerable)
         {
             List<Hunt> cards = Hunt.CreateSpecial(creature.Player, DynamicVars.Cards.IntValue, CombatState).ToList();
-            IReadOnlyList<CardPileAddResult> results = await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Draw, addedByPlayer: true, CardPilePosition.Random);
+            IReadOnlyList<CardPileAddResult> results = await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Draw, Owner, CardPilePosition.Random);
             if (LocalContext.IsMe(creature))
             {
                 CardCmd.PreviewCardPileAdd(results);

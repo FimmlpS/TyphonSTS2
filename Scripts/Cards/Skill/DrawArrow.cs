@@ -37,7 +37,7 @@ public class DrawArrow : AbstractTyphonCard
         foreach(CardModel card in cards)
         {
             CardHelper.ApplyContinueToCard(card);
-            await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, addedByPlayer:true);
+            await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
         }
     }
 

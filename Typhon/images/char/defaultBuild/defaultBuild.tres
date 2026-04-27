@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3 uid="uid://db76kvsq64803"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://bd25cji121rg0" path="res://Typhon/images/char/default/char_2012_typhon.atlas" id="1_tkul1"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://dq03a1rjhlfy8" path="res://Typhon/images/char/defaultBuild/build_char_2012_typhon.skel" id="2_v61q2"]
+
+[resource]
+atlas_res = ExtResource("1_tkul1")
+skeleton_file_res = ExtResource("2_v61q2")
+resource_local_to_scene = true

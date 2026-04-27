@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
@@ -8,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -18,7 +20,7 @@ using Typhon.Scripts.Pools;
 namespace Typhon.Scripts.Cards.Attack;
 
 [Pool(typeof(TyphonCardPool))]
-public class Hunt : AbstractTyphonCard
+public class Hunt : AbstractTyphonCard, ITranscendenceCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6,ValueProp.Move),
@@ -34,7 +36,7 @@ public class Hunt : AbstractTyphonCard
         
     }
 
-    public static IEnumerable<Hunt> CreateSpecial(Player owner, int amount, CombatState combatState)
+    public static IEnumerable<Hunt> CreateSpecial(Player owner, int amount, ICombatState combatState)
     {
         List<Hunt> list = new List<Hunt>();
         for (int i = 0; i < amount; i++)
@@ -87,5 +89,10 @@ public class Hunt : AbstractTyphonCard
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
+    }
+
+    public CardModel GetTranscendenceTransformedCard()
+    {
+        return ModelDb.Card<EternalHunt>();
     }
 }

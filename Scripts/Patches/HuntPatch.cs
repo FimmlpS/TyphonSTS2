@@ -1,14 +1,18 @@
 using System.Reflection;
 using BaseLib.Utils;
+using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Typhon.Scripts.DynamicVars;
@@ -20,7 +24,7 @@ namespace Typhon.Scripts.Patches;
 public class HuntField
 {
     
-    public static SpireField<CardModel, int> HuntNumber = new (()=>0);
+    public static readonly SpireField<CardModel, int> HuntNumber = new (()=>0);
 
     public static void SetHuntNumber(CardModel cardModel, int val)
     {
@@ -107,11 +111,16 @@ public class HuntTipPatch
     }
 }
 
-[HarmonyPatch(typeof(CardModel), "InvokeDrawn")]
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterCardDrawn))]
 public class HuntDrawnPatch
 {
-    [HarmonyPrefix]
-    public static void Prefix(CardModel __instance)
+    [HarmonyPostfix]
+    public static void Postfix(ICombatState combatState, PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+    {
+        Done(card);
+    }
+
+    public static void Done(CardModel __instance)
     {
         int huntNum = HuntField.GetHuntNumber(__instance);
 
@@ -123,7 +132,7 @@ public class HuntDrawnPatch
                 if (creature != null)
                 {
                     PowerModel weak = creature.GetPower<WeakPower>();
-                    PlayerChoiceContext context = new HookPlayerChoiceContext(__instance.Owner,LocalContext.NetId.Value,GameActionType.Combat);
+                    PlayerChoiceContext context = new ThrowingPlayerChoiceContext();
                     if (weak == null)
                     {
                         await PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://budyyb7kncbh1" path="res://Typhon/images/bg/select.png" id="1_7xqqb"]
 
-[node name="ChunSelectBg" type="Control"]
+[node name="TyphonSelectBg" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
