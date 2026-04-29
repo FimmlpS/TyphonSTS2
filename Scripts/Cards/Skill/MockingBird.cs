@@ -58,6 +58,10 @@ public class MockingBird : AbstractTyphonCard
             {
                 improveVal = cardModel.DynamicVars.Block.BaseValue;
             }
+            if (improveVal > 0)
+            {
+                improveVal /= 2;
+            }
             DynamicVars.Block.BaseValue += improveVal;
             ExtraBlock += improveVal;
 

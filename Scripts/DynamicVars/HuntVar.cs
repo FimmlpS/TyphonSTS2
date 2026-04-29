@@ -8,12 +8,19 @@ public class HuntVar : DynamicVar
 {
     public const string HuntDynamicName = "Typhon_Hunt";
 
-    public HuntVar(decimal baseValue) : base(HuntDynamicName,baseValue){}
+    public HuntVar(decimal baseValue) : this(baseValue, true){}
+
+    public HuntVar(decimal baseValue, bool setNumber) : base(HuntDynamicName, baseValue)
+    {
+        this.setNumber = setNumber;
+    }
+
+    public bool setNumber = false;
 
     public override void SetOwner(AbstractModel owner)
     {
         base.SetOwner(owner);
-        if(owner is CardModel)
+        if(owner is CardModel && setNumber)
         {
             HuntField.SetHuntNumber((CardModel)owner,IntValue);
         }

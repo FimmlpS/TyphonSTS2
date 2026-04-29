@@ -19,7 +19,7 @@ public class Typhon : PlaceholderCharacterModel
 
     public override CharacterGender Gender => CharacterGender.Feminine;
 
-    public override int StartingHp => 72;
+    public override int StartingHp => 64;
 
     // 人物模型tscn路径。要自定义见下。
     public override string CustomVisualPath => "res://Typhon/scenes/TyphonModel.tscn";

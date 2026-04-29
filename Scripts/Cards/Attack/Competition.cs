@@ -21,7 +21,7 @@ public class Competition : AbstractTyphonCard
         new CardsVar(1)
     ];
 
-    public Competition() : base(0, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+    public Competition() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
         
     }

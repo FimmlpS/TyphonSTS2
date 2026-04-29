@@ -6,6 +6,9 @@ using Typhon.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.HoverTips;
 using Typhon.Scripts.Enums;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using Typhon.Scripts.DynamicVars;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Power;
 
@@ -13,7 +16,11 @@ namespace Typhon.Scripts.Cards.Power;
 public class MortalEye : AbstractTyphonCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromKeyword(TyphonKeywords.Hunt)
+        TipHelper.Static(TipHelper.HUNT,DynamicVars[HuntVar.HuntDynamicName])
+    ];
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new HuntVar(1, false)
     ];
 
     public MortalEye() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)

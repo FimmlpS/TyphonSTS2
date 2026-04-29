@@ -21,7 +21,7 @@ public class FlutteringWind : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(8,ValueProp.Move),
+        new DamageVar(7,ValueProp.Move),
         new ExtraDamageVar(2)
     ];
 

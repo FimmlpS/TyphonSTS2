@@ -17,6 +17,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
 
     int _enteredExtraRound = 0;
     bool _enterExtraFromThis = false;
+    int _remainTimes = 1;
 
     private int EnteredExtraRound
     {
@@ -44,6 +45,19 @@ public class FlowingShadowFormPower : AbstractTyphonPower
         }
     }
 
+    private int RemainTimes
+    {
+        get
+        {
+            return _remainTimes;
+        }
+        set
+        {
+            AssertMutable();
+            _remainTimes = value;
+        }
+    }
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<CollapsePower>()
     ];
@@ -59,7 +73,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
 
     public override bool ShouldTakeExtraTurn(Player player)
     {
-        if (player != Owner.Player || player.Creature.CombatState?.RoundNumber == EnteredExtraRound)
+        if (player != Owner.Player || player.Creature.CombatState?.RoundNumber == EnteredExtraRound || RemainTimes<=0)
         {
             return false;
         }
@@ -82,6 +96,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
             Flash();
             EnterExtraFromThis = false;
             EnteredExtraRound = player.Creature.CombatState.RoundNumber;
+            RemainTimes--;
         }
 
         return base.AfterTakingExtraTurn(player);
@@ -91,6 +106,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
     {
         EnteredExtraRound = 0;
         EnterExtraFromThis = false;
+        RemainTimes = 1;
         return base.AfterCombatEnd(room);
     }
 }

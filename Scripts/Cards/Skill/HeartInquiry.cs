@@ -13,7 +13,7 @@ namespace Typhon.Scripts.Cards.Skill;
 public class HeartInquiry : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(11, ValueProp.Move),
+        new BlockVar(12, ValueProp.Move),
         new CardsVar(1)
     ];
 

@@ -19,7 +19,7 @@ namespace Typhon.Scripts.Relics;
 public class NaturalInclusion : CustomRelicModel
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new HuntVar(1)
+        new HuntVar(1,false)
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
