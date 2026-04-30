@@ -16,7 +16,7 @@ using Typhon.Scripts.Pools;
 namespace Typhon.Scripts.Relics;
 
 [Pool(typeof(TyphonRelicPool))]
-public class NaturalInclusion : CustomRelicModel
+public class NaturalInclusion : AbstractTyphonRelic
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new HuntVar(1,false)
@@ -27,13 +27,6 @@ public class NaturalInclusion : CustomRelicModel
     ];
     
     public override RelicRarity Rarity => RelicRarity.Starter;
-
-    // 小图标
-    public override string PackedIconPath => $"res://Typhon/images/relic/{Id.Entry.ToLowerInvariant()}.png";
-    // 轮廓图标
-    protected override string PackedIconOutlinePath => $"res://Typhon/images/relic/{Id.Entry.ToLowerInvariant()}.png";
-    // 大图标
-    protected override string BigIconPath => $"res://Typhon/images/relic/{Id.Entry.ToLowerInvariant()}.png";
 
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
     {
@@ -49,5 +42,10 @@ public class NaturalInclusion : CustomRelicModel
                 CardCmd.Preview(cardModel, 1.2f, CardPreviewStyle.HorizontalLayout);
             }
         }
+    }
+
+    public override RelicModel? GetUpgradeReplacement()
+    {
+        return ModelDb.Relic<ShadowOfTheIcefield>();
     }
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db15wj6rlbiug"
-path="res://.godot/imported/typhon-natural_inclusion.png-574dd0e56f6a4f8c626677838a690699.ctex"
+uid="uid://cktjv32jjmb0"
+path="res://.godot/imported/natural_inclusion.png-2345d2e42d5eb3752a3c890759441321.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/relic/typhon-natural_inclusion.png"
-dest_files=["res://.godot/imported/typhon-natural_inclusion.png-574dd0e56f6a4f8c626677838a690699.ctex"]
+source_file="res://Typhon/images/relic/natural_inclusion.png"
+dest_files=["res://.godot/imported/natural_inclusion.png-2345d2e42d5eb3752a3c890759441321.ctex"]
 
 [params]
 

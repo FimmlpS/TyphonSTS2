@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1updhpb26yp0"
-path="res://.godot/imported/typhon-defend.png-c089344c4c1e8168e43204a07253de73.ctex"
+uid="uid://cc5acvc7jvrrx"
+path="res://.godot/imported/icefield_hunt.png-d17e53bd675ad40d8a6d236cd550e4ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/cards/typhon-defend.png"
-dest_files=["res://.godot/imported/typhon-defend.png-c089344c4c1e8168e43204a07253de73.ctex"]
+source_file="res://Typhon/images/cards/icefield_hunt.png"
+dest_files=["res://.godot/imported/icefield_hunt.png-d17e53bd675ad40d8a6d236cd550e4ef.ctex"]
 
 [params]
 

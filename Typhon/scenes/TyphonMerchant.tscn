@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://hpj5bwc11l0w"]
+
+[ext_resource type="Script" uid="uid://cajs4wvh5x2xx" path="res://Scripts/Characters/TyphonMerchantCharacter.cs" id="1_0kimc"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://db76kvsq64803" path="res://Typhon/images/char/defaultBuild/defaultBuild.tres" id="1_e4aho"]
+
+[node name="TyphonMerchant" type="Node2D"]
+script = ExtResource("1_0kimc")
+
+[node name="SpineSprite" type="SpineSprite" parent="."]
+skeleton_data_res = ExtResource("1_e4aho")
+preview_skin = "Default"
+preview_animation = "Relax"
+preview_frame = false
+preview_time = 5.4
+scale = Vector2(0.6, 0.6)

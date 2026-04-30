@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -16,6 +17,17 @@ public class PansocialParadoxPower : AbstractTyphonPower, IParadigmSubscriber
 
     private CardModel lastPlayedCard = null;
     private bool canTrigger = false;
+
+    private int triggeredThisTurn = 0;
+
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
+    {
+        if(side == CombatSide.Player)
+        {
+            triggeredThisTurn = 0;
+        }
+        return base.BeforeSideTurnStart(choiceContext, side, combatState);
+    }
 
     public override Task AfterCardChangedPilesLate(CardModel card, PileType oldPileType, AbstractModel? source)
     {
@@ -40,7 +52,7 @@ public class PansocialParadoxPower : AbstractTyphonPower, IParadigmSubscriber
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        if(cardPlay?.Card == lastPlayedCard && canTrigger)
+        if(cardPlay?.Card == lastPlayedCard && canTrigger && triggeredThisTurn==0)
         {
             PansocialCardField.TriggeringPansocial.Set(cardPlay, true);
         }
@@ -52,6 +64,7 @@ public class PansocialParadoxPower : AbstractTyphonPower, IParadigmSubscriber
     {
         if (PansocialCardField.TriggeringPansocial.Get(cardPlay))
         {
+            triggeredThisTurn++;
             await PlayerCmd.GainEnergy(1,cardPlay.Card.Owner);
             if (Deepered())
             {

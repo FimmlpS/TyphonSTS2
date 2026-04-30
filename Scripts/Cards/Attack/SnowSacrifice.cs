@@ -24,7 +24,7 @@ public class SnowSacrifice : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(12,ValueProp.Move)
+        new DamageVar(10,ValueProp.Move)
     ];
 
     public SnowSacrifice() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)

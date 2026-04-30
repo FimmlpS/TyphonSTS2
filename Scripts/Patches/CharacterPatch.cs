@@ -1,42 +1,9 @@
 using Godot;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
-using MegaCrit.Sts2.Core.Random;
+using Typhon.Scripts.Characters;
 
 namespace Typhon.Scripts.Patches;
-
-[HarmonyPatch(typeof(NRestSiteCharacter),nameof(NRestSiteCharacter._Ready))]
-public class AnimationRenamePatch
-{
-    public static bool cancelRightNow = false;
-
-    [HarmonyPrefix]
-    public static void Prefix(NRestSiteCharacter __instance)
-    {
-        if (__instance.Player?.Character is Characters.Typhon)
-        {
-            cancelRightNow = true;
-        }
-    }
-
-    [HarmonyPostfix]
-    public static void Postfix(NRestSiteCharacter __instance)
-    {
-        cancelRightNow = false;
-        if (__instance.Player?.Character is Characters.Typhon)
-        {
-            Node2D childSpineNode = __instance.GetChildren().OfType<Node2D>().FirstOrDefault(node => node.GetClass() == "SpineSprite");
-            if(childSpineNode == null)
-            {
-                return;
-            }
-            MegaTrackEntry megaTrackEntry = new MegaSprite(childSpineNode).GetAnimationState().SetAnimation("Sit");
-            megaTrackEntry?.SetTrackTime(megaTrackEntry.GetAnimationEnd() * Rng.Chaotic.NextFloat());
-        }
-    }
-}
-
 
 [HarmonyPatch(typeof(NRestSiteCharacter),"GetChildSpineNodes")]
 public class CancelSpineFindPatch
@@ -44,7 +11,7 @@ public class CancelSpineFindPatch
     [HarmonyPrefix]
     public static bool Prefix(NRestSiteCharacter __instance, ref IEnumerable<Node2D> __result)
     {
-        if (AnimationRenamePatch.cancelRightNow)
+        if (__instance is TyphonRestSiteCharacter typhon && typhon.cancelRight)
         {
             __result = new List<Node2D>();
             return false;
@@ -52,3 +19,27 @@ public class CancelSpineFindPatch
         return true;
     }
 }
+
+// [HarmonyPatch(typeof(NMerchantCharacter),nameof(NMerchantCharacter.PlayAnimation))]
+// public class AnimationRename2Patch
+// {
+
+//     [HarmonyPrefix]
+//     public static bool Prefix(NMerchantCharacter __instance,string anim, bool loop)
+//     {
+//         if (__instance.GetChild(0).FindChild("IMTYPHON")!=null)
+//         {
+//             return false;
+//         }
+//         return true;
+//     }
+
+//     [HarmonyPostfix]
+//     public static void Postfix(NMerchantCharacter __instance)
+//     {
+//         if (__instance.GetChild(0).FindChild("IMTYPHON")!=null)
+//         {
+//             __instance.PlayAnimation("Relax", true);
+//         }
+//     }
+// }

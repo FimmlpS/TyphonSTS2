@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -15,6 +16,10 @@ public class AnmasLove : AbstractTyphonCard
         CardKeyword.Exhaust
     ];
 
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new RepeatVar(3)
+    ];
+
     public AnmasLove() : base(0, CardType.Skill, CardRarity.Rare, TargetType.None)
     {
         
@@ -22,15 +27,15 @@ public class AnmasLove : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        bool firstUse = false;
-        while(!firstUse || Owner.PlayerCombatState?.Energy > 0)
+        int remainTimes = DynamicVars.Repeat.IntValue;
+        while(remainTimes>0)
         {
-            firstUse = true;
+            remainTimes--;
             await PlayerCmd.LoseEnergy(1,Owner);
             //await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
             CardModel card = (await CardSelectCmd.FromSimpleGrid(choiceContext, (from c in PileType.Draw.GetPile(base.Owner).Cards
                                                                                      orderby c.Rarity, c.Id
-                                                                                     select c).ToList(), base.Owner, new CardSelectorPrefs(base.SelectionScreenPrompt, 1))).FirstOrDefault();
+                                                                                     select c).ToList(), base.Owner, new CardSelectorPrefs(base.SelectionScreenPrompt, 0, 1))).FirstOrDefault();
             if (card != null)
             {
                 await CardCmd.Exhaust(choiceContext, card);
@@ -49,7 +54,7 @@ public class AnmasLove : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        DynamicVars.Repeat.UpgradeValueBy(2);
     }
 
 }

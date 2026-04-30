@@ -28,13 +28,13 @@ public class Typhon : PlaceholderCharacterModel
     // 人物头像路径。
     public override string CustomIconTexturePath => "res://Typhon/images/icon/character_icon_typhon.png";
     // 人物头像2号。
-    // public override string CustomIconPath => "res://scenes/ui/character_icons/ironclad_icon.tscn";
+    public override string CustomIconPath => "res://Typhon/scenes/TyphonIcon.tscn";
     // 能量表盘tscn路径。要自定义见下。
     //public override string CustomEnergyCounterPath => "res://Typhon/scenes/test_energy_counter.tscn";
     // 篝火休息动画。
     public override string CustomRestSiteAnimPath => "res://Typhon/scenes/TyphonRest.tscn";
     // 商店人物动画。
-    // public override string CustomMerchantAnimPath => "res://scenes/merchant/characters/ironclad_merchant.tscn";
+    public override string CustomMerchantAnimPath => "res://Typhon/scenes/TyphonMerchant.tscn";
     // 多人模式-手指。
     // public override string CustomArmPointingTexturePath => null;
     // 多人模式剪刀石头布-石头。

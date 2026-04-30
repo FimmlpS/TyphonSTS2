@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6kk18hfykgvk"
-path="res://.godot/imported/typhon-hunt.png-1eeef53bb57ef2d27bca88e6ee36b0ed.ctex"
+uid="uid://dx1w4msskgp5v"
+path="res://.godot/imported/past_weave_future.png-b91133e0790ebaca9c1d0b936b3b2ec6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/cards/typhon-hunt.png"
-dest_files=["res://.godot/imported/typhon-hunt.png-1eeef53bb57ef2d27bca88e6ee36b0ed.ctex"]
+source_file="res://Typhon/images/cards/past_weave_future.png"
+dest_files=["res://.godot/imported/past_weave_future.png-b91133e0790ebaca9c1d0b936b3b2ec6.ctex"]
 
 [params]
 

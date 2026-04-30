@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -14,6 +15,10 @@ public class Call : AbstractTyphonCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
         CardKeyword.Exhaust
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<DexterityPower>()
     ];
 
     public Call() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.None)

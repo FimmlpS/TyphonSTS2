@@ -1,10 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://8yw0bmgp64vi"]
+[gd_scene load_steps=3 format=3 uid="uid://8yw0bmgp64vi"]
 
+[ext_resource type="Script" uid="uid://c633iateuhh7v" path="res://Scripts/Characters/TyphonRestSiteCharacter.cs" id="1_nrob3"]
 [ext_resource type="SpineSkeletonDataResource" uid="uid://db76kvsq64803" path="res://Typhon/images/char/defaultBuild/defaultBuild.tres" id="1_y5c6s"]
 
 [node name="TyphonRest" type="Node2D"]
 position = Vector2(-2, 42)
 scale = Vector2(0.760006, 0.760006)
+script = ExtResource("1_nrob3")
 
 [node name="SpineSprite" type="SpineSprite" parent="."]
 skeleton_data_res = ExtResource("1_y5c6s")

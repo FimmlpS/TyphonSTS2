@@ -3,7 +3,11 @@
     "TYPHON-NATURAL_INCLUSION.description":"战斗开始时，给予抽牌堆中随机一张技能牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
     "TYPHON-NATURAL_INCLUSION.flavor":"……小小的箭囊底部，有一团雪融化后的潮湿痕迹",
 
+    "TYPHON-SHADOW_OF_THE_ICEFIELD.title":"冰原的影子",
+    "TYPHON-SHADOW_OF_THE_ICEFIELD.description":"战斗开始时，给予抽牌堆中所有类型各随机一张牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
+    "TYPHON-SHADOW_OF_THE_ICEFIELD.flavor":"如果能不再狩猎，不用担心邪魔，你最想做的事是什么？——或许......再投入下一个黑夜吧。",
+
     "TYPHON-COLLAPSE_SEED.title":"坍缩之种",
     "TYPHON-COLLAPSE_SEED.description":"战斗开始时，你每已损失{HpLoss:diff()}点生命，获得1层[gold]坍缩[/gold]。",
-    "TYPHON-COLLAPSE_SEED.flavor":"……"
+    "TYPHON-COLLAPSE_SEED.flavor":"坍缩的痕迹落在此处，拒绝被清除。"
 }

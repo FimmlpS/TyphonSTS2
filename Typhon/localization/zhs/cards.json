@@ -132,7 +132,7 @@
 	"TYPHON-TO_THE_WILDER.description":"抽{CalculatedCards:diff()}张牌。\n你在本回合每使用过{energyPrefix:energyIcons(1)}，就少抽一张牌。",
 
 	"TYPHON-HOPEFUL.title":"希望",
-	"TYPHON-HOPEFUL.description":"获得等同于你本场战斗失去的生命值{IfUpgraded:show:两倍|}的[gold]格挡[/gold]。{InCombat:\n（获得{CalculatedBlock:diff()}点[gold]格挡[/gold]）|}",
+	"TYPHON-HOPEFUL.description":"获得等同于你本场战斗失去的生命值{IfUpgraded:show:150％|}的[gold]格挡[/gold]。{InCombat:\n（获得{CalculatedBlock:diff()}点[gold]格挡[/gold]）|}",
 
 	"TYPHON-PENETRATING_ARROW.title":"贯穿之矢",
 	"TYPHON-PENETRATING_ARROW.description":"你的[gold]消耗牌堆[/gold]中每有一张[gold]连射[/gold]牌，就对所有敌人造成{Damage:diff()}点伤害。{InCombat:\n（命中{CalculatedHits:diff()}次）|}",
@@ -143,10 +143,19 @@
 	"TYPHON-HEAVY_AS_MIRE.title":"重如泥沼",
 	"TYPHON-HEAVY_AS_MIRE.description":"为抽牌堆顶X张牌添加[gold]狩猎[/gold]{Typhon_Hunt:diff()}并立即触发。\n所有敌人在本回合失去{StrengthLoss:diff()}点[gold]力量[/gold]X次。",
 
+	"TYPHON-ICEFIELD_SUPPORT.title":"雪域支援",
+	"TYPHON-ICEFIELD_SUPPORT.description":"获得{VigorPower:diff()}层[gold]活力[/gold]。\n将一张[gold]{IfUpgraded:show:冰原秩序+|冰原秩序}[/gold]加入你的抽牌堆。",
+
 	"UNCOMMON-RARE":"",
 
 	"TYPHON-.title":"",
 	"TYPHON-.description":"",
+
+	"TYPHON-SURVEY.title":"勘测",
+	"TYPHON-SURVEY.description":"获得{CollapsePower:diff()}层[gold]坍缩[/gold]。\n获得一种随机[gold]范式[/gold]。",
+
+	"TYPHON-PAST_WEAVE_FUTURE.title":"过去与未来交织",
+	"TYPHON-PAST_WEAVE_FUTURE.description":"使你本回合[gold]打出过[/gold]的牌提升{Improve:diff()}点攻击和格挡值，并将它们放到抽牌堆顶。",
 
 	"TYPHON-POLARIZED_LIGHT.title":"偏振光",
 	"TYPHON-POLARIZED_LIGHT.description":"在你回合开始时，获得{PolarizedLightPower:diff()}层[gold]反射增幅[/gold]。",
@@ -175,8 +184,8 @@
 	"TYPHON-HUNT_TOGETHER.title":"联合狩猎",
 	"TYPHON-HUNT_TOGETHER.description":"在所有玩家的[gold]抽牌堆[/gold]中加入{Cards:diff()}张具有[gold]连射[/gold]属性的[gold]狩猎[/gold]。",
 
-	"TYPHON-RIGHT_TIME.title":"时光todo",
-	"TYPHON-RIGHT_TIME.description":"除此牌外，你的[blue]手牌数[/blue]每有一个[gold]正因数[/gold]，就将一张[gold]{IfUpgraded:show:时影+|时影}[/gold]放入手牌。",
+	"TYPHON-RIGHT_TIME.title":"时光",
+	"TYPHON-RIGHT_TIME.description":"将一张[gold]{IfUpgraded:show:时影+|时影}[/gold]加入抽牌堆。\n[gold]追逐[/gold]：你每[gold]消耗[/gold]{Cards:diff()}张牌。",
 
 	"TYPHON-SNOW_SNOW.title":"雪落，雪又落",
 	"TYPHON-SNOW_SNOW.description":"抽{Cards:diff()}张牌。\n每当手牌数满时，随机丢弃5张手牌并打出其中[blue]耗能最高[/blue]的牌。",
@@ -185,7 +194,7 @@
 	"TYPHON-SNOW_SACRIFICE.description":"对所有敌人造成{Damage:diff()}点伤害。\n如果这张牌的耗能低于3，再打出一张耗能+1的复制。",
 
 	"TYPHON-ANMAS_LOVE.title":"安玛的爱",
-	"TYPHON-ANMAS_LOVE.description":"重复直至能量为0：\n失去{energyPrefix:energyIcons(1)}并选择抽牌堆中一张牌[gold]消耗[/gold]，获得等同其耗能的{energyPrefix:energyIcons(1)}。",
+	"TYPHON-ANMAS_LOVE.description":"重复至多{Repeat:diff()}次：\n失去{energyPrefix:energyIcons(1)}并选择抽牌堆中一张牌[gold]消耗[/gold]，获得等同其耗能的{energyPrefix:energyIcons(1)}。",
 	"TYPHON-ANMAS_LOVE.selectionScreenPrompt":"选择一张牌消耗",
 
 	"TYPHON-MORTAL_EYE.title":"余我枯朽的眼",
@@ -201,6 +210,9 @@
 
 	"ANCIENT-SPECIAL":"",
 
-	"TYPHON-WRONG_TIME.title":"时影todo",
-	"TYPHON-WRONG_TIME.description":"为抽牌堆顶的牌添加[gold]狩猎[/gold]{Typhon_Hunt:diff()}。\n抽一张牌。"
+	"TYPHON-WRONG_TIME.title":"时影",
+	"TYPHON-WRONG_TIME.description":"抽{Cards:diff()}张牌。\n为抽到的牌添加[gold]狩猎[/gold]{Typhon_Hunt:diff()}并立即触发它的效果。",
+
+	"TYPHON-ICEFIELD_HUNT.title":"冰原秩序",
+	"TYPHON-ICEFIELD_HUNT.description":"造成{Damage:diff()}点伤害{Repeat:diff()}次。\n如果目标拥有[gold]创伤[/gold]，给予{VulnerablePower:diff()}层[gold]易伤[/gold]。"
 }
