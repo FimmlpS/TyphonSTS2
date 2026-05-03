@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
-using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Patches;
 using Typhon.Scripts.Powers;
 
@@ -56,6 +55,11 @@ public class TyphonHelper
                 //wow
             }
         }
+    }
+
+    public static bool IsHuntCard(CardModel cardModel)
+    {
+        return HuntField.GetHuntNumber(cardModel)>0;
     }
 
     public static IHoverTip GenerateHuntTip(CardModel model)

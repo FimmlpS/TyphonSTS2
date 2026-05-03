@@ -3,10 +3,9 @@ using Typhon.Scripts.Pools;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
+using MegaCrit.Sts2.Core.Combat;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -17,39 +16,24 @@ public class Call : AbstractTyphonCard
         CardKeyword.Exhaust
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<DexterityPower>()
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new CalculationBaseVar(0m),
+        new CalculationExtraVar(2m),
+        new CalculatedVar("CalculatedHp").WithMultiplier((card,_)=>CombatManager.Instance.History.Entries.OfType<DamageReceivedEntry>().Where(e =>e.HappenedThisTurn(card.CombatState) && e.Receiver == card.Owner.Creature && e.Result.UnblockedDamage>0).Sum(e => e.Result.UnblockedDamage))
     ];
 
-    public Call() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.None)
+    public Call() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
         
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        PowerModel dex = Owner.Creature.GetPower<DexterityPower>();
-        if (dex != null && dex.Amount!=0)
-        {
-            int changeAmount = 2*dex.Amount;
-            await PowerCmd.ModifyAmount(choiceContext, dex, -changeAmount, Owner.Creature, this);
-            if (changeAmount > 0)
-            {
-                int amt = changeAmount/2;
-                await CardPileCmd.Draw(choiceContext, amt, Owner);
-                await PlayerCmd.GainEnergy(amt,Owner);
-            }
-            else if (IsUpgraded)
-            {
-                int amt = changeAmount/(-2);
-                await CardPileCmd.Draw(choiceContext, amt, Owner);
-                await PlayerCmd.GainEnergy(amt,Owner);
-            }
-        }
+        await CreatureCmd.Heal(Owner.Creature, (int)((CalculatedVar)DynamicVars["CalculatedHp"]).Calculate(cardPlay.Target));
     }
 
     protected override void OnUpgrade()
     {
-        
+        AddKeyword(CardKeyword.Retain);
     }
 }

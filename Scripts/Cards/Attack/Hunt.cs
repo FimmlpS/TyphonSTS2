@@ -23,7 +23,7 @@ namespace Typhon.Scripts.Cards.Attack;
 public class Hunt : AbstractTyphonCard, ITranscendenceCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(6,ValueProp.Move),
+        new DamageVar(5,ValueProp.Move),
         new HuntVar(1)
     ];
 

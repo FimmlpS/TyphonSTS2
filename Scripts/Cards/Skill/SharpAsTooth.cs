@@ -6,24 +6,25 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
+using Typhon.Scripts.Helpers;
+using Typhon.Scripts.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using Typhon.Scripts.Enums;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Typhon.Scripts.Cards.Skill;
 
 [Pool(typeof(TyphonCardPool))]
 public class SharpAsTooth : AbstractTyphonCard
 {
-    override public IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Exhaust
-    ];
-
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<DexterityPower>(),
-        HoverTipFactory.FromPower<PlatingPower>()
+        TipHelper.Static(TipHelper.HUNT,DynamicVars[HuntVar.HuntDynamicName])
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DexterityPower>(1),
-        new PowerVar<PlatingPower>(4)
+        new HpLossVar(1),
+        new CardsVar(2),
+        new HuntVar(1, false)
     ];
 
     public SharpAsTooth() : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
@@ -33,13 +34,38 @@ public class SharpAsTooth : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
-        await PowerCmd.Apply<PlatingPower>(choiceContext,Owner.Creature, DynamicVars["PlatingPower"].IntValue, Owner.Creature, this);
+        await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this);
+        
+        CardPile draw = PileType.Draw.GetPile(Owner);
+        int cards = DynamicVars.Cards.IntValue;
+        CardPile handPile = PileType.Hand.GetPile(Owner);
+        for(int i = 0; i < cards; i++)
+        {
+            if (handPile.Cards.Count >= CardPile.MaxCardsInHand)
+            {
+                return;
+            }
+            await CardPileCmd.ShuffleIfNecessary(choiceContext,Owner);
+            CardModel drawnFirst = null;
+            foreach(CardModel card in draw.Cards)
+            {
+                if (TyphonHelper.IsHuntCard(card))
+                {
+                    drawnFirst = card;
+                    break;
+                }
+            }
+            if(drawnFirst != null)
+            {
+                await CardPileCmd.Add(drawnFirst, draw, CardPilePosition.Top, this);
+            }
+            await CardPileCmd.Draw(choiceContext, Owner);
+        }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Dexterity.UpgradeValueBy(1);
-        DynamicVars["PlatingPower"].UpgradeValueBy(3);
+        //DynamicVars.Dexterity.UpgradeValueBy(1);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

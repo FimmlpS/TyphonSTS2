@@ -52,13 +52,13 @@ public class CollapsePower : AbstractTyphonPower
         }
     }
 
-    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
-    {
-        if(Amount >= Owner.CurrentHp)
-        {
-            await ApplyParadigm(choiceContext,1);
-        }
-    }
+    // public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
+    // {
+    //     if(Amount >= Owner.CurrentHp)
+    //     {
+    //         await ApplyParadigm(choiceContext,1);
+    //     }
+    // }
 
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {

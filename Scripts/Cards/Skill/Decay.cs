@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -13,12 +14,11 @@ namespace Typhon.Scripts.Cards.Skill;
 public class Decay : AbstractTyphonCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<DexterityPower>(),
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DexterityPower>(1),
+        new HpLossVar(1),
         new PowerVar<StrengthPower>(1)
     ];
 
@@ -29,13 +29,21 @@ public class Decay : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DexterityPower>(choiceContext,Owner.Creature, -DynamicVars.Dexterity.IntValue, Owner.Creature, this);
-        await PowerCmd.Apply<StrengthPower>(choiceContext,Owner.Creature, DynamicVars.Strength.IntValue, Owner.Creature, this);
+        int times = 1;
+        if (IsUpgraded)
+        {
+            times++;
+        }
+        for(int i = 0; i < times; i++)
+        {
+            await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this);
+            await PowerCmd.Apply<StrengthPower>(choiceContext,Owner.Creature, DynamicVars.Strength.IntValue, Owner.Creature, this);
+        }
+
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Dexterity.UpgradeValueBy(1);
-        DynamicVars.Strength.UpgradeValueBy(1);
+
     }
 }

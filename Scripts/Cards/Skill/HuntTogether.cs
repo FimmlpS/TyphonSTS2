@@ -9,6 +9,7 @@ using Typhon.Scripts.Cards.Attack;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -44,6 +45,7 @@ public class HuntTogether : AbstractTyphonCard
             {
                 CardCmd.PreviewCardPileAdd(results);
             }
+            await PowerCmd.Apply<DrawCardsNextTurnPower>(choiceContext,creature,DynamicVars.Cards.BaseValue,Owner.Creature,this);
         }
     }
 

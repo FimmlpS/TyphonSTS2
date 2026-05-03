@@ -58,6 +58,11 @@ public class FlowingShadowFormPower : AbstractTyphonPower
         }
     }
 
+    public void IncreaseTimes()
+    {
+        RemainTimes++;
+    }
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<CollapsePower>()
     ];
@@ -77,7 +82,7 @@ public class FlowingShadowFormPower : AbstractTyphonPower
         {
             return false;
         }
-        if(Owner.GetPower<CollapsePower>()?.Amount >= Owner.MaxHp)
+        if(Owner.GetPower<CollapsePower>()?.Amount >= Owner.CurrentHp)
         {
             EnterExtraFromThis = true;
             return true;

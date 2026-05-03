@@ -24,7 +24,7 @@
 
     "TYPHON-WINE_AND_SIX_HOURS_POWER.title":"酒与六小时的梦",
 	"TYPHON-WINE_AND_SIX_HOURS_POWER.description":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]，为其[purple]附魔：沉眠精华[/purple]。",
-    "TYPHON-WINE_AND_SIX_HOURS_POWER.smartDescription":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]{Amount}次，为其[purple]附魔：沉眠精华[/purple]。",
+    "TYPHON-WINE_AND_SIX_HOURS_POWER.smartDescription":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]{Amount}次，为其添加[purple]附魔：沉眠精华[/purple]。",
 
     "TYPHON-CAUTION_POWER.title":"告诫",
     "TYPHON-CAUTION_POWER.description":"每当你获得或失去一种效果时，对随机敌人造成伤害。",
@@ -39,8 +39,8 @@
     "TYPHON-JQKLUMARKAR_POWER.smartDescription":"每当你打出牌时，获得{Amount}点[gold]格挡[/gold]。此前每连续打出过一张类型相同的牌，就额外获得1点。",
 
     "TYPHON-FLOWING_SHADOW_FORM_POWER.title":"流影形态",
-    "TYPHON-FLOWING_SHADOW_FORM_POWER.description":"在你回合结束时，获得[gold]坍缩[/gold]。如果[gold]坍缩[/gold]层数不低于[blue]最大[/blue]生命值，仅一次地额外开启一个回合。",
-    "TYPHON-FLOWING_SHADOW_FORM_POWER.smartDescription":"在你回合结束时，获得{Amount}层[gold]坍缩[/gold]。如果[gold]坍缩[/gold]层数不低于[blue]最大[/blue]生命值，仅一次地额外开启一个回合。",
+    "TYPHON-FLOWING_SHADOW_FORM_POWER.description":"在你回合结束时，获得[gold]坍缩[/gold]。如果[gold]坍缩[/gold]层数不低于你的生命值，仅一次地额外开启一个回合。",
+    "TYPHON-FLOWING_SHADOW_FORM_POWER.smartDescription":"在你回合结束时，获得{Amount}层[gold]坍缩[/gold]。如果[gold]坍缩[/gold]层数不低于你的生命值，仅一次地额外开启一个回合。",
 
     "TYPHON-DECONSTRUCTION_POWER.title":"解构",
     "TYPHON-DECONSTRUCTION_POWER.description":"每当你获得一种未拥有的效果时，抽1张牌。",
@@ -61,6 +61,10 @@
     "TYPHON-COLD_PROTECTION_POWER.title":"御寒措施",
     "TYPHON-COLD_PROTECTION_POWER.description":"每当你失去格挡或生命时，获得等同于失去量50％的[gold]格挡[/gold]。",
     "TYPHON-COLD_PROTECTION_POWER.smartDescription":"每当你失去格挡或生命时，获得等同于失去量{Amount}*50％的[gold]格挡[/gold]。",
+
+    "TYPHON-DISSOLVE_NOTHING_POWER.title":"溶入虚无",
+	"TYPHON-DISSOLVE_NOTHING_POWER.description":"在你回合开始时，失去并回复生命。\n每当你失去生命时，获得等量的[gold]坍缩[/gold]。",
+    "TYPHON-DISSOLVE_NOTHING_POWER.smartDescription":"在你回合开始时，失去并回复{Amount}点生命。\n每当你失去生命时，获得等量的[gold]坍缩[/gold]。",
 
     "TYPHON-COLLAPSE_POWER.title":"坍缩",
     "TYPHON-COLLAPSE_POWER.description":"当坍缩层数不低于你的生命值时，获得[blue]2[/blue]种随机[gold]范式效果[/gold]。\n若不低于你的最大生命，你的[gold]范式效果[/gold]增强。",

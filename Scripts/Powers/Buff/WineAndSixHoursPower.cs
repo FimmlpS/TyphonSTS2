@@ -52,6 +52,7 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
             for (int i = 0; i < base.Amount; i++)
             {
                 CardModel card = cardPlay.Card.CreateClone();
+                //CardCmd.ApplyKeyword(card,CardKeyword.Retain);
                 await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner.Player);
                 if(card.Enchantment == null)
                 {

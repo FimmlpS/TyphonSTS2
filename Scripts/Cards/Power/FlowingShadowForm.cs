@@ -27,7 +27,12 @@ public class FlowingShadowForm : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        bool hasIt = Owner.Creature.HasPower<FlowingShadowFormPower>();
         await PowerCmd.Apply<FlowingShadowFormPower>(choiceContext,Owner.Creature, DynamicVars["FlowingShadowFormPower"].BaseValue, Owner.Creature, this);
+        if (hasIt)
+        {
+            Owner.Creature.GetPower<FlowingShadowFormPower>()?.IncreaseTimes();
+        }
     }
 
     protected override void OnUpgrade()

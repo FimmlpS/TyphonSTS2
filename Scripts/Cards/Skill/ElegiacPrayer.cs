@@ -43,6 +43,6 @@ public class ElegiacPrayer : AbstractTyphonCard
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(1);
-        DynamicVars.Dexterity.UpgradeValueBy(1);
+        //DynamicVars.Dexterity.UpgradeValueBy(1);
     }
 }

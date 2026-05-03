@@ -83,7 +83,8 @@ public class Typhon : PlaceholderCharacterModel
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [
-        ModelDb.Relic<NaturalInclusion>()
+        ModelDb.Relic<NaturalInclusion>(),
+        ModelDb.Relic<WoodEngrave>()
     ];
 
     public override List<string> GetArchitectAttackVfx()

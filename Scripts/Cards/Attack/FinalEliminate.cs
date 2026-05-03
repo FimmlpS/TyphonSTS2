@@ -58,41 +58,62 @@ public class FinalEliminate : AbstractTyphonCard
         DynamicVars.Power<ConstrictPower>().UpgradeValueBy(1);
     }
 
-    private CardModel? lastTriggeredCard;
+    //private CardModel? lastTriggeredCard;
 
-    //CHASE
-    public override async Task AfterEnergySpent(CardModel card, int amount)
+    public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
+        if (!CombatState?.IsLiveCombat()??true)
         {
             return;
         }
-        if(amount>0 && Owner.PlayerCombatState?.Energy == 0)
+        if (creature == Owner.Creature && delta<0)
         {
-            if(card!=null)
+            CardPile exhaust = PileType.Exhaust.GetPile(Owner);
+            if (!exhaust.Cards.Contains(this))
             {
-                lastTriggeredCard = card;
+                return;
             }
-            else
-            {
-                await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
-            }
-        }
-    }
-
-    //CHASE - 2
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
-        {
-            return;
-        }
-        if(lastTriggeredCard != null && cardPlay.Card == lastTriggeredCard)
-        {
-            lastTriggeredCard = null;
             await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
         }
     }
+
+    // //CHASE
+    // public override async Task AfterEnergySpent(CardModel card, int amount)
+    // {
+    //     if (card.Owner != Owner)
+    //     {
+    //         return;
+    //     }
+    //     CardPile exhaust = PileType.Exhaust.GetPile(Owner);
+    //     if (!exhaust.Cards.Contains(this))
+    //     {
+    //         return;
+    //     }
+    //     if(amount>0 && Owner.PlayerCombatState?.Energy == 0)
+    //     {
+    //         if(card!=null)
+    //         {
+    //             lastTriggeredCard = card;
+    //         }
+    //         else
+    //         {
+    //             await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+    //         }
+    //     }
+    // }
+
+    // //CHASE - 2
+    // public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    // {
+    //     CardPile exhaust = PileType.Exhaust.GetPile(Owner);
+    //     if (!exhaust.Cards.Contains(this))
+    //     {
+    //         return;
+    //     }
+    //     if(lastTriggeredCard != null && cardPlay.Card == lastTriggeredCard)
+    //     {
+    //         lastTriggeredCard = null;
+    //         await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+    //     }
+    // }
 }
