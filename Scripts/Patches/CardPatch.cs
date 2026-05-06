@@ -141,8 +141,7 @@ public class PlayCountModifyPatch
         if (card.Owner != null)
         {
             bool extra = false;
-            //todo
-            if(card.Keywords.Contains(TyphonKeywords.Continue) && card.Owner.Creature.HasPower<IntangiblePower>())
+            if(card.Keywords.Contains(TyphonKeywords.Continue) && card.Owner.Creature.HasPower<MirrorTheoryPower>())
             {
                 CardPlayStartedEntry cardPlayStartedEntry = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == card.Owner && e.CardPlay.Card != card);
                 if(cardPlayStartedEntry!=null && cardPlayStartedEntry.CardPlay.Card.Type == card.Type)

@@ -45,7 +45,7 @@
 	"TYPHON-COMPETITION.description":"造成{Damage:diff()}点伤害。\n抽{Cards:diff()}张牌。",
 
 	"TYPHON-WEAVING_WEB.title":"织网",
-	"TYPHON-WEAVING_WEB.description":"获得{PlatingPower:diff()}层[gold]覆甲[/gold]。\n再获得等同你[gold]敏捷[/gold]绝对值{IfUpgraded:show:2倍|}的[gold]覆甲[/gold]。",
+	"TYPHON-WEAVING_WEB.description":"获得{CalculatedPlated:diff()}层[gold]覆甲[/gold]。\n你每有一张[gold]狩猎[/gold]牌，就额外获得1层[gold]覆甲[/gold]。",
 
 	"TYPHON-EXPOSE_FANGS.title":"展露獠牙",
 	"TYPHON-EXPOSE_FANGS.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n给予抽牌堆中随机一张牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
@@ -117,7 +117,7 @@
 	"TYPHON-WINE_AND_SIX_HOURS.title":"酒与六小时的梦",
 	"TYPHON-WINE_AND_SIX_HOURS.description":"将你每回合打出的第6张牌复制到[gold]手牌[/gold]，为其[purple]附魔：沉眠精华[/purple]。",
 
-	"TYPHON-CHASE_FATE.title":"命运追逐",
+	"TYPHON-CHASE_FATE.title":"追逐命运",
 	"TYPHON-CHASE_FATE.description":"获得{Energy:energyIcons()}。\n[gold]追逐[/gold]：当你洗牌时。",
 
 	"TYPHON-FINAL_ELIMINATE.title":"残灭",
@@ -154,6 +154,12 @@
 	"TYPHON-DISSOLVE_NOTHING.title":"溶入虚无",
 	"TYPHON-DISSOLVE_NOTHING.description":"在你回合开始时，失去并回复{HpLoss:diff()}点生命。\n每当你失去生命时，获得等量的[gold]坍缩[/gold]。",
 
+	"TYPHON-AFTER_WINTER.title":"糸冬",
+	"TYPHON-AFTER_WINTER.description":"移除你的[gold]坍缩[/gold]和[gold]范式[/gold]。\n每移除一种[gold]范式[/gold]，就抽一张牌并获得{energyPrefix:energyIcons(1)}。",
+
+	"TYPHON-POWER-PIE.title":"猎户座",
+	"TYPHON-POWER-PIE.description":"为你的所有牌添加[gold]狩猎[/gold]{Typhon_Hunt:diff()}。\n[gold]追逐[/gold]：当你拥有不少于{Powers:diff()}种效果。",
+
 	"UNCOMMON-RARE":"",
 
 	"TYPHON-.title":"",
@@ -184,7 +190,7 @@
 	"TYPHON-FLOWING_SHADOW_FORM.description":"在你回合结束时，获得{FlowingShadowFormPower:diff()}层[gold]坍缩[/gold]。如果[gold]坍缩[/gold]层数不低于你的生命值，[blue]仅一次地[/blue]额外开启一个回合。",
 
 	"TYPHON-VAST.title":"无垠",
-	"TYPHON-VAST.description":"你在下{Turns:diff()}个回合不能打出[gold]攻击牌[/gold]，但也不会受到攻击伤害。",
+	"TYPHON-VAST.description":"防止你本回合受到的攻击伤害，将这些伤害[gold]平均[/gold]到下{Turns:diff()}个回合开始时，令你失去生命。",
 
 	"TYPHON-MONUMENT.title":"丰碑",
 	"TYPHON-MONUMENT.description":"失去{MaxHp:diff()}点最大生命。\n获得{CollapsePower:diff()}层[gold]坍缩[/gold]。",
@@ -207,6 +213,15 @@
 
 	"TYPHON-MORTAL_EYE.title":"余我枯朽的眼",
 	"TYPHON-MORTAL_EYE.description":"为你抽到的每[blue]第5张牌[/blue]添加[gold]狩猎[/gold]{Typhon_Hunt:diff()}，并立即触发它的效果。",
+
+	"TYPHON-MIRROR_THEORY.title":"镜像论",
+	"TYPHON-MIRROR_THEORY.description":"你触发[gold]连射[/gold]打出的牌，同样会以[gold]反射[/gold]的形式额外打出。",
+
+	"TYPHON-SHOOT_DOWN.title":"射落灾异的风暴",
+	"TYPHON-SHOOT_DOWN.description":"造成{Damage:diff()}点伤害{Repeat:diff()}次。\n[gold]追逐[/gold]：本回合打出牌数不低于此牌攻击次数，然后将攻击次数+1。",
+
+	"TYPHON-HUNT_FATE.title":"狩猎命运",
+	"TYPHON-HUNT_FATE.description":"每当你打出一张没有[purple]附魔[/purple]的攻击牌，就回复{Heal:diff()}点生命，并为其[purple]附魔：腐化[/purple]。",
 
 	"RARE-ANCIENT":"",
 

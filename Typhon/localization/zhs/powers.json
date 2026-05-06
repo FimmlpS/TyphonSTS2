@@ -51,20 +51,27 @@
     "TYPHON-POLARIZED_LIGHT_POWER.smartDescription":"在你回合开始时，获得[blue]{Amount}[/blue]层[gold]反射增幅[/gold]。",
 
     "TYPHON-BEFORE_VAST_POWER.title":"无垠之前",
-    "TYPHON-BEFORE_VAST_POWER.description":"你[gold]接下来的[/gold]回合不能打出攻击牌，但也不会受到攻击伤害。",
-    "TYPHON-BEFORE_VAST_POWER.smartDescription":"你[gold]接下来的[/gold]{Amount}个回合不能打出[gold]攻击牌[/gold]，但也不会受到攻击伤害。",
+    "TYPHON-BEFORE_VAST_POWER.description":"防止你本回合受到的攻击伤害，将这些伤害平均到之后几个回合开始时，令你失去生命。",
+    "TYPHON-BEFORE_VAST_POWER.smartDescription":"在{Amount}个回合内，防止你受到的攻击伤害，将这些伤害平均到下{Turns:diff()}个回合开始时，令你失去生命。",
 
     "TYPHON-VAST_POWER.title":"无垠之中",
-    "TYPHON-VAST_POWER.description":"你在本回合不能打出[gold]攻击牌[/gold]，但也不会受到攻击伤害。",
-    "TYPHON-VAST_POWER.smartDescription":"你在[blue]{Amount}[/blue]个回合内不能打出[gold]攻击牌[/gold]，但也不会受到攻击伤害。",
+    "TYPHON-VAST_POWER.description":"你在之后几个回合开始时，失去生命。",
+    "TYPHON-VAST_POWER.smartDescription":"你在之后{Amount}个回合开始时，失去{Damage:diff()}点生命。",
 
     "TYPHON-COLD_PROTECTION_POWER.title":"御寒措施",
-    "TYPHON-COLD_PROTECTION_POWER.description":"每当你失去格挡或生命时，获得等同于失去量50％的[gold]格挡[/gold]。",
-    "TYPHON-COLD_PROTECTION_POWER.smartDescription":"每当你失去格挡或生命时，获得等同于失去量{Amount}*50％的[gold]格挡[/gold]。",
+    "TYPHON-COLD_PROTECTION_POWER.description":"每当你失去格挡或生命时，获得等同于失去量50％的[gold]格挡[/gold]（向上取整）。",
+    "TYPHON-COLD_PROTECTION_POWER.smartDescription":"每当你失去格挡或生命时，获得等同于失去量{Amount}*50％的[gold]格挡[/gold]（向上取整）。",
 
     "TYPHON-DISSOLVE_NOTHING_POWER.title":"溶入虚无",
 	"TYPHON-DISSOLVE_NOTHING_POWER.description":"在你回合开始时，失去并回复生命。\n每当你失去生命时，获得等量的[gold]坍缩[/gold]。",
     "TYPHON-DISSOLVE_NOTHING_POWER.smartDescription":"在你回合开始时，失去并回复{Amount}点生命。\n每当你失去生命时，获得等量的[gold]坍缩[/gold]。",
+
+    "TYPHON-MIRROR_THEORY_POWER.title":"镜像论",
+    "TYPHON-MIRROR_THEORY_POWER.description":"你触发[gold]连射[/gold]打出的牌，同样会以[gold]反射[/gold]的形式额外打出。",
+
+    "TYPHON-HUNT_FATE_POWER.title":"狩猎命运",
+    "TYPHON-HUNT_FATE_POWER.description":"每当你打出一张没有[purple]附魔[/purple]的攻击牌，就回复生命并为其[purple]附魔：腐化[/purple]。",
+    "TYPHON-HUNT_FATE_POWER.smartDescription":"每当你打出一张没有[purple]附魔[/purple]的攻击牌，就回复{Amount}点生命，并为其[purple]附魔：腐化[/purple]。",
 
     "TYPHON-COLLAPSE_POWER.title":"坍缩",
     "TYPHON-COLLAPSE_POWER.description":"当坍缩层数不低于你的生命值时，获得[blue]2[/blue]种随机[gold]范式效果[/gold]。\n若不低于你的最大生命，你的[gold]范式效果[/gold]增强。",

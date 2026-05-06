@@ -12,7 +12,7 @@ namespace Typhon.Scripts.Cards.Skill;
 public class Vast : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new IntVar("Turns",1)
+        new IntVar("Turns",3)
     ];
 
     public Vast() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
@@ -22,7 +22,7 @@ public class Vast : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<BeforeVastPower>(choiceContext,Owner.Creature, DynamicVars["Turns"].BaseValue, Owner.Creature,this);
+        (await PowerCmd.Apply<BeforeVastPower>(choiceContext,Owner.Creature, 1, Owner.Creature,this)).SetTurns(DynamicVars["Turns"].IntValue);
     }
 
     protected override void OnUpgrade()

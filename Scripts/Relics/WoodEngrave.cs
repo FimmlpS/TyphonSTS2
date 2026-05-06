@@ -1,12 +1,8 @@
 using BaseLib.Utils;
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Rooms;
-using MegaCrit.Sts2.Core.ValueProps;
 using Typhon.Scripts.Pools;
 
 namespace Typhon.Scripts.Relics;
@@ -46,26 +42,30 @@ public class WoodEngrave : AbstractTyphonRelic
         return base.BeforeCombatStart();
     }
 
-    public override Task AfterCombatEnd(CombatRoom room)
+    public override async Task AfterCombatVictory(CombatRoom room)
     {
+        if (!base.Owner.Creature.IsDead)
+        {
+            Flash();
+            await CreatureCmd.Heal(Owner.Creature, Math.Min(8,hplostTimes));
+        }
         showCounter = false;
         hplostTimes = 0;
         InvokeDisplayAmountChanged();
-        return base.AfterCombatEnd(room);
     }
 
-    public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
-    {
-        if (side != Owner.Creature.Side)
-        {
-            return;
-        }
+    // public override async Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    // {
+    //     if (side != Owner.Creature.Side)
+    //     {
+    //         return;
+    //     }
 
-        int abs = hplostTimes;
-        if (abs > 0)
-        {
-            Flash();
-            await CreatureCmd.GainBlock(Owner.Creature, abs, ValueProp.Unpowered, null);
-        }
-    }
+    //     int abs = hplostTimes;
+    //     if (abs > 0)
+    //     {
+    //         Flash();
+    //         await CreatureCmd.GainBlock(Owner.Creature, abs, ValueProp.Unpowered, null);
+    //     }
+    // }
 }

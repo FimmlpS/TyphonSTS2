@@ -4,7 +4,7 @@
     "TYPHON-NATURAL_INCLUSION.flavor":"……小小的箭囊底部，有一团雪融化后的潮湿痕迹",
 
     "TYPHON-WOOD_ENGRAVE.title":"指木雕刻",
-    "TYPHON-WOOD_ENGRAVE.description":"在你回合结束时，获得等同你本场战斗[blue]失去生命次数[/blue]的[gold]格挡[/gold]。",
+    "TYPHON-WOOD_ENGRAVE.description":"战斗结束时，回复等同你本场战斗[blue]失去生命次数[/blue]的生命（至多8点）。",
     "TYPHON-WOOD_ENGRAVE.flavor":"为便于其他人寻找森林中隐藏的物资，猎手们制作了简单的路标。取用之后，也要记得补充一些，因为树全都知道。",
 
     "TYPHON-SHADOW_OF_THE_ICEFIELD.title":"冰原的影子",

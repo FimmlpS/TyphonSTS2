@@ -29,14 +29,14 @@ public class DissolveNothingPower : AbstractTyphonPower
         if (player == base.Owner.Player)
         {
             DamageVar damageVar = (DamageVar)base.DynamicVars["SelfDamage"];
-            await CreatureCmd.Damage(choiceContext, base.Owner, damageVar.BaseValue, damageVar.Props, base.Owner, null);
-            await CreatureCmd.Heal(Owner,damageVar.BaseValue);
+            await CreatureCmd.Damage(choiceContext, base.Owner, Amount, damageVar.Props, base.Owner, null);
+            await CreatureCmd.Heal(Owner,Amount);
         }
     }
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != base.Owner || result.UnblockedDamage <= 0 || base.Owner.CombatState.CurrentSide != base.Owner.Side)
+        if (target != base.Owner || result.UnblockedDamage <= 0)
         {
             return;
         }

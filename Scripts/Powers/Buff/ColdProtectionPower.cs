@@ -21,7 +21,7 @@ public class ColdProtectionPower : AbstractTyphonPower
     {
         if(target == Owner && result.TotalDamage>0)
         {
-            int gainedBlock = Amount * result.TotalDamage/2;
+            int gainedBlock = (Amount * result.TotalDamage+1)/2;
             if (gainedBlock > 0)
             {
                 await CreatureCmd.GainBlock(Owner, gainedBlock, ValueProp.Unpowered, null, true);
