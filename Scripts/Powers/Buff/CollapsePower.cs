@@ -18,7 +18,15 @@ public class CollapsePower : AbstractTyphonPower
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    bool _onceApplied = false;
+    private class Data
+    {
+        public List<Boolean> _onceApplied = [false,false,false];
+    }
+
+    protected override object? InitInternalData()
+    {
+        return new Data();
+    }
 
     public bool DeeperCurrent()
     {
@@ -27,14 +35,21 @@ public class CollapsePower : AbstractTyphonPower
 
     public async Task OnceApply(PlayerChoiceContext choiceContext)
     {
-        if(!_onceApplied && Amount >= Owner.CurrentHp)
+        Data internalData = GetInternalData<Data>();
+        if(!internalData._onceApplied[0] && Amount >= Owner.CurrentHp/2)
         {
-            _onceApplied = true;
-            await ApplyParadigm(choiceContext,2);
+            internalData._onceApplied[0] = true;
+            await ApplyParadigm(choiceContext,1);
         }
-        else
+        if(!internalData._onceApplied[1] && Amount >= Owner.CurrentHp)
         {
-            return;
+            internalData._onceApplied[1] = true;
+            await ApplyParadigm(choiceContext,1);
+        }
+        if(!internalData._onceApplied[2] && Amount >= Owner.CurrentHp*2)
+        {
+            internalData._onceApplied[2] = true;
+            await ApplyParadigm(choiceContext,2);
         }
     }
 

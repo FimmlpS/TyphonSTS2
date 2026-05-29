@@ -41,7 +41,7 @@ public class WrongTime : AbstractTyphonCard
         foreach(CardModel card in drawn)
         {
             TyphonHelper.ApplyHuntToCard(card, DynamicVars[HuntVar.HuntDynamicName].IntValue);
-            HuntDrawnPatch.Done(card);
+            HuntDrawnPatch.Done(card,choiceContext);
         }
     }
 

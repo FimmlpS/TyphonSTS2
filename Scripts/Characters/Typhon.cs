@@ -74,6 +74,8 @@ public class Typhon : PlaceholderCharacterModel
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
+        ModelDb.Card<Strike>(),
+        ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
@@ -83,7 +85,7 @@ public class Typhon : PlaceholderCharacterModel
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [
-        ModelDb.Relic<NaturalInclusion>(),
+        //ModelDb.Relic<NaturalInclusion>(),
         ModelDb.Relic<WoodEngrave>()
     ];
 

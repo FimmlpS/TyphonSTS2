@@ -17,7 +17,7 @@ public class Caution : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<SleepingTreesPower>("CautionPower", 3)
+        new PowerVar<CautionPower>("CautionPower", 2)
     ];
 
     public Caution() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
@@ -32,6 +32,6 @@ public class Caution : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["CautionPower"].UpgradeValueBy(2);
+        DynamicVars["CautionPower"].UpgradeValueBy(1);
     }
 }

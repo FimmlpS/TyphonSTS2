@@ -28,7 +28,7 @@ public class MortalEyePower : AbstractTyphonPower, IExtraAmountSubscriber
             drawnAmount -= 5;
             TyphonHelper.ApplyHuntToCard(card, Amount);
             Flash();
-            HuntDrawnPatch.Done(card);
+            HuntDrawnPatch.Done(card,choiceContext);
         }
 
         InvokeDisplayAmountChanged();

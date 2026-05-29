@@ -11,6 +11,8 @@ public class TipHelper
     public static string MOD_ID = "TYPHON-";
     public static string HUNT = ModdedID("HUNT");
 
+    public static string ENHANCE = ModdedID("ENHANCE");
+
     public static string ModdedID (string id)
     {
         return MOD_ID + id;

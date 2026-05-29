@@ -19,6 +19,10 @@ public class DrawArrow : AbstractTyphonCard
         HoverTipFactory.FromKeyword(TyphonKeywords.Continue)
     ];
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust
+    ];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CardsVar(2)
     ];

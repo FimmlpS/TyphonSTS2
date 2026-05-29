@@ -22,8 +22,8 @@ public class Hopeful : AbstractTyphonCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(0),
-        new CalculationExtraVar(1),
-        new CalculatedBlockVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => CombatManager.Instance.History.Entries.OfType<DamageReceivedEntry>().Where(e => e.Receiver == card.Owner.Creature && e.Result.UnblockedDamage>0).Sum(e => e.Result.UnblockedDamage) * (card.IsUpgraded ? 1.5m : 1m))
+        new CalculationExtraVar(0.75m),
+        new CalculatedBlockVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => CombatManager.Instance.History.Entries.OfType<DamageReceivedEntry>().Where(e => e.Receiver == card.Owner.Creature && e.Result.UnblockedDamage>0).Sum(e => e.Result.UnblockedDamage))
     ];
 
     public Hopeful() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
@@ -39,6 +39,6 @@ public class Hopeful : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-
+        DynamicVars.CalculationExtra.UpgradeValueBy(0.25m);
     }
 }

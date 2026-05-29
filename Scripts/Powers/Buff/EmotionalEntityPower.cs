@@ -20,7 +20,7 @@ public class EmotionalEntityPower : AbstractTyphonPower, IParadigmSubscriber
         await CreatureCmd.GainBlock(Owner, 12, ValueProp.Unpowered, null);
     }
 
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if(Deepered() && side == CombatSide.Player)
         {

@@ -1,5 +1,8 @@
 {
     "TYPHON-HUNT.title":"狩猎{Typhon_Hunt}",
     "TYPHON-HUNT.description":"抽到这张牌时，给予随机敌人[blue]{Typhon_Hunt}[/blue]层[gold]虚弱[/gold]。若其已经拥有虚弱，改为给予[blue]{Typhon_Hunt}[/blue]层[gold]创伤[/gold]。",
-    "TYPHON-HUNT.extraText":"[gold]狩猎[/gold]{Typhon_Hunt}。"
+    "TYPHON-HUNT.extraText":"[gold]狩猎[/gold]{Typhon_Hunt}。",
+
+    "TYPHON-ENHANCE.title":"增强说明",
+    "TYPHON-ENHANCE.description":"如果你的[gold]坍缩[/gold]不低于当前生命值的：\n0％，获得[gold]虚无[/gold]\n50％，攻击和格挡值+2\n100％，升级\n200％，[purple]附魔：华彩[/purple]"
 }

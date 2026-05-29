@@ -21,7 +21,7 @@ namespace Typhon.Scripts.Cards.Attack;
 public class IcefieldHunt : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7,ValueProp.Move),
+        new DamageVar(6,ValueProp.Move),
         new RepeatVar(2),
         new PowerVar<VulnerablePower>(2),
         new HuntVar(2)
@@ -88,5 +88,6 @@ public class IcefieldHunt : AbstractTyphonCard
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Vulnerable.UpgradeValueBy(1);
     }
 }

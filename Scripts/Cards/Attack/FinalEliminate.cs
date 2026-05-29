@@ -20,12 +20,12 @@ namespace Typhon.Scripts.Cards.Attack;
 public class FinalEliminate : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10m, ValueProp.Move),
-        new PowerVar<ConstrictPower>(5)
+        new DamageVar(7m, ValueProp.Move),
+        new PowerVar<ConstrictPower>(3)
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        TyphonKeywords.Continue,
+        CardKeyword.Exhaust,
         TyphonKeywords.Chase
     ];
 
@@ -35,7 +35,7 @@ public class FinalEliminate : AbstractTyphonCard
     ];
 
     public FinalEliminate()
-        : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         
     }
@@ -54,8 +54,8 @@ public class FinalEliminate : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m);
-        DynamicVars.Power<ConstrictPower>().UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Power<ConstrictPower>().UpgradeValueBy(1);
     }
 
     //private CardModel? lastTriggeredCard;

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yqvy8wvkrjqu"
-path="res://.godot/imported/tmp03.png-0f3df936cc2ac27b28bdde72879ed2be.ctex"
+uid="uid://bd6iolfj6uo2d"
+path="res://.godot/imported/snow_daughter.png-e834b897c015d07dad14d4486c27920d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/cards/tmp03.png"
-dest_files=["res://.godot/imported/tmp03.png-0f3df936cc2ac27b28bdde72879ed2be.ctex"]
+source_file="res://Typhon/images/cards/snow_daughter.png"
+dest_files=["res://.godot/imported/snow_daughter.png-e834b897c015d07dad14d4486c27920d.ctex"]
 
 [params]
 

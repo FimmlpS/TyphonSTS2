@@ -31,7 +31,7 @@ public class AnmasLove : AbstractTyphonCard
         while(remainTimes>0)
         {
             remainTimes--;
-            await PlayerCmd.LoseEnergy(1,Owner);
+            //await PlayerCmd.LoseEnergy(1,Owner);
             //await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
             CardModel card = (await CardSelectCmd.FromSimpleGrid(choiceContext, (from c in PileType.Draw.GetPile(base.Owner).Cards
                                                                                      orderby c.Rarity, c.Id

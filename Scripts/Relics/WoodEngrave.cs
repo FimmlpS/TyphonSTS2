@@ -2,6 +2,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
 using Typhon.Scripts.Pools;
 
@@ -18,6 +19,11 @@ public class WoodEngrave : AbstractTyphonRelic
 
     bool showCounter = false;
     int hplostTimes = 0;
+
+    public override RelicModel? GetUpgradeReplacement()
+    {
+        return ModelDb.Relic<AmberScar>();
+    }
 
     public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {

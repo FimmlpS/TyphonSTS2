@@ -1,9 +1,6 @@
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
@@ -17,12 +14,49 @@ public class DeconstructionPower : AbstractTyphonPower
 
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        await CardPileCmd.Draw(new HookPlayerChoiceContext(Owner.Player, LocalContext.NetId.Value, GameActionType.Combat), Amount, Owner.Player);
+        if(Owner.Player == null)
+        {
+            return;
+        }
+        await CardPileCmd.Draw(new ThrowingPlayerChoiceContext(), Amount, Owner.Player);
     }
 
-    public override async Task BeforePowerAmountChanged(PowerModel power, decimal amount, Creature target, Creature? applier, CardModel? cardSource)
+    int _drawnAmount = 0;
+
+    public int DrawnAmount
+    {
+        set
+        {
+            AssertMutable();
+            _drawnAmount = value;
+        }
+        get
+        {
+            return _drawnAmount;
+        }
+    }
+
+    public override Task BeforePowerAmountChanged(PowerModel power, decimal amount, Creature target, Creature? applier, CardModel? cardSource)
     {
         if (target != Owner)
+        {
+            return Task.CompletedTask;
+        }
+        if(Owner.Player == null)
+        {
+            return Task.CompletedTask;
+        }
+        if (!target.Powers.Contains(power))
+        {
+            Flash();
+            DrawnAmount++;
+        }
+        return Task.CompletedTask;
+    }
+
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+    {
+        if (power.Owner != Owner)
         {
             return;
         }
@@ -30,10 +64,10 @@ public class DeconstructionPower : AbstractTyphonPower
         {
             return;
         }
-        if (!target.Powers.Contains(power))
+        if (DrawnAmount>0)
         {
-            Flash();
-            await CardPileCmd.Draw(new HookPlayerChoiceContext(Owner.Player, LocalContext.NetId.Value, GameActionType.Combat), Amount, Owner.Player);
+            DrawnAmount--;
+            await CardPileCmd.Draw(choiceContext, Owner.Player);
         }
     }
 }

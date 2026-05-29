@@ -11,6 +11,10 @@
     "TYPHON-SHADOW_OF_THE_ICEFIELD.description":"战斗开始时，给予抽牌堆中所有类型各随机一张牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
     "TYPHON-SHADOW_OF_THE_ICEFIELD.flavor":"如果能不再狩猎，不用担心邪魔，你最想做的事是什么？——或许......再投入下一个黑夜吧。",
 
+    "TYPHON-AMBER_SCAR.title":"琥珀伤痕",
+    "TYPHON-AMBER_SCAR.description":"每当你失去生命时，回复1点生命。如果失去的生命值大于1，则额外回复1点生命。",
+    "TYPHON-AMBER_SCAR.flavor":"精灵们如此孤独地遗留在泰拉的大地上，怀抱尘土，背靠异乡。",
+
     "TYPHON-COLLAPSE_SEED.title":"坍缩之种",
     "TYPHON-COLLAPSE_SEED.description":"战斗开始时，你每已损失{HpLoss:diff()}点生命，获得1层[gold]坍缩[/gold]。",
     "TYPHON-COLLAPSE_SEED.flavor":"坍缩的痕迹落在此处，拒绝被清除。"

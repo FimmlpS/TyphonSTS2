@@ -21,7 +21,7 @@ public class Aurora : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(17, ValueProp.Move)
+        new BlockVar(14, ValueProp.Move)
     ];
 
     public Aurora() : base(4, CardType.Skill, CardRarity.Rare, TargetType.Self)

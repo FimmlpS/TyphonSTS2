@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtvlrn05yqfb3"
-path="res://.godot/imported/tmp02.png-cd5aee2d2964cceed4e46d6dfe25599e.ctex"
+uid="uid://wp4vrsdw1x8o"
+path="res://.godot/imported/router_power.png-c6081a30dbf0b8e7bdf22167c82e09cb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/cards/tmp02.png"
-dest_files=["res://.godot/imported/tmp02.png-cd5aee2d2964cceed4e46d6dfe25599e.ctex"]
+source_file="res://Typhon/images/powers/router_power.png"
+dest_files=["res://.godot/imported/router_power.png-c6081a30dbf0b8e7bdf22167c82e09cb.ctex"]
 
 [params]
 

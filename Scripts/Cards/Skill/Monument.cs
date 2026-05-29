@@ -22,7 +22,7 @@ public class Monument : AbstractTyphonCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new MaxHpVar(3),
-        new PowerVar<CollapsePower>("CollapsePower",20)
+        new PowerVar<CollapsePower>("CollapsePower",18)
     ];
 
     public Monument() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)

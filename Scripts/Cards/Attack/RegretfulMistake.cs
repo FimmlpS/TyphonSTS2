@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 
 namespace Typhon.Scripts.Cards.Attack;
 
@@ -17,7 +18,7 @@ public class RegretfulMistake : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(40,ValueProp.Move)
+        new DamageVar(34,ValueProp.Move)
     ];
 
     public RegretfulMistake() : base(9, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -38,18 +39,18 @@ public class RegretfulMistake : AbstractTyphonCard
         }
     }
 
-    public override Task BeforeTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if(side == CombatSide.Player && Pile?.Type == PileType.Hand)
         {
             int attackCount = Pile.Cards.Count(c => c.Type == CardType.Attack);
             EnergyCost.AddThisCombat(-attackCount);
         }
-        return base.BeforeTurnEnd(choiceContext, side);
+        return base.BeforeSideTurnEnd(choiceContext, side, participants);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(10);
+        DynamicVars.Damage.UpgradeValueBy(9);
     }
 }

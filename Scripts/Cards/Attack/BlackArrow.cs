@@ -17,7 +17,7 @@ namespace Typhon.Scripts.Cards.Attack;
 public class BlackArrow : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10,ValueProp.Move),
+        new DamageVar(9,ValueProp.Move),
         new RepeatVar(1),
         new HuntVar(1)
     ];

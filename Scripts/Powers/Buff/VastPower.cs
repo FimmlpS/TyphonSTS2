@@ -15,7 +15,7 @@ public class VastPower : AbstractTyphonPower, IExtraAmountSubscriber
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override bool IsInstanced => true;
+    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(0,ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move)

@@ -23,7 +23,7 @@ public class SharpAsTooth : AbstractTyphonCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new HpLossVar(1),
-        new CardsVar(2),
+        new CardsVar(3),
         new HuntVar(1, false)
     ];
 

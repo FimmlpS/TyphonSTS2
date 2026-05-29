@@ -57,6 +57,7 @@ public class EternalHunt : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
+        //因为是卡牌自身的升级效果，因此需要
         TyphonHelper.ApplyHuntToCard(this,1);
     }
 }

@@ -17,6 +17,7 @@ public class RightTime : AbstractTyphonCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
         TyphonKeywords.Chase,
+        CardKeyword.Retain,
         CardKeyword.Exhaust
     ];
 

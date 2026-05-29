@@ -1,4 +1,5 @@
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -15,22 +16,25 @@ public class TimeShockPower : AbstractTyphonPower
 
     private int triggeredThisTurn = 0;
 
-    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, ICombatState combatState)
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if(side == CombatSide.Player)
         {
             triggeredThisTurn = 0;
         }
-        return base.BeforeSideTurnStart(choiceContext, side, combatState);
+        return base.BeforeSideTurnStart(choiceContext, side, participants, combatState);
     }
 
     public override Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (triggeredThisTurn < Amount && CardHelper.CanApplyContinue(card))
+        if(card.Owner == Owner.Player)
         {
-            Flash();
-            triggeredThisTurn++;
-            CardHelper.ApplyContinueToCard(card);
+            if (triggeredThisTurn < Amount && CardHelper.CanApplyContinue(card))
+            {
+                Flash();
+                triggeredThisTurn++;
+                CardHelper.ApplyContinueToCard(card);
+            }
         }
         return base.AfterCardDrawn(choiceContext, card, fromHandDraw);
     }

@@ -1,7 +1,11 @@
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Typhon.Scripts.Subscribers;
@@ -17,6 +21,17 @@ public class JqklumarkarPower : AbstractTyphonPower, IExtraAmountSubscriber
     CardModel lastPlayedCard = null;
 
     int continueCount = 0;
+
+    public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    {
+        if(side == Owner.CombatState?.CurrentSide)
+        {
+            lastPlayedCard = null;
+            continueCount = 0;
+            InvokeDisplayAmountChanged();
+        }
+        return base.BeforeSideTurnStart(choiceContext, side, participants, combatState);
+    }
 
     public override async Task BeforeCardPlayed(CardPlay cardPlay)
     {

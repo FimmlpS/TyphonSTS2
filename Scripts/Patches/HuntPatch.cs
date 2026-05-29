@@ -1,4 +1,5 @@
 using System.Reflection;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using Godot;
 using HarmonyLib;
@@ -15,6 +16,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using Typhon.Scripts.Cards.Attack;
 using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Helpers;
 using Typhon.Scripts.Powers;
@@ -81,18 +83,21 @@ public class HuntDescriptionPatch
     }
 }
 
-// [HarmonyPatch(typeof(CardModel), "ToMutable")]
-// public class HuntClonePatch
-// {
-//     [HarmonyPostfix]
-//     public static void Postfix(ref CardModel __result, CardModel __instance)
-//     {
-//         if (__result != null)
-//         {
-//             HuntField.SetHuntNumber(__result, HuntField.GetHuntNumber(__instance));
-//         }
-//     }
-// }
+[HarmonyPatch(typeof(AbstractModel), "MutableClone")]
+public class HuntClonePatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(ref AbstractModel __result, AbstractModel __instance)
+    {
+        if (__result is CardModel res && __instance is CardModel sor)
+        {
+            if(sor.DynamicVars.ContainsKey(HuntVar.HuntDynamicName) && sor.GetDynamicVar(HuntVar.HuntDynamicName) is HuntVar huntVar && huntVar.setNumber)
+            {
+                HuntField.SetHuntNumber(res, HuntField.GetHuntNumber(sor));
+            }
+        }
+    }
+}
 
 [HarmonyPatch]
 public class HuntTipPatch
@@ -117,34 +122,46 @@ public class HuntDrawnPatch
     [HarmonyPostfix]
     public static void Postfix(ICombatState combatState, PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        Done(card);
+        choiceContext.PushModel(card);
+        Done(card,choiceContext);
+        choiceContext.PopModel(card);
     }
 
     public static void Done(CardModel __instance)
     {
-        int huntNum = HuntField.GetHuntNumber(__instance);
+        Done(__instance, null);
+    }
 
-        if (huntNum > 0 && __instance.Owner != null)
+    public static void Done(CardModel __instance, PlayerChoiceContext? context)
+    {
+        try
         {
-            Action huntDrawn = async () =>
+            int huntNum = HuntField.GetHuntNumber(__instance);
+
+            if (huntNum > 0 && __instance.Owner != null)
             {
                 Creature creature = __instance.Owner.RunState.Rng.CombatTargets.NextItem(__instance.Owner.Creature.CombatState.HittableEnemies);
                 if (creature != null)
                 {
                     PowerModel weak = creature.GetPower<WeakPower>();
-                    PlayerChoiceContext context = new ThrowingPlayerChoiceContext();
+                    if (context == null)
+                    {
+                        context = new ThrowingPlayerChoiceContext();   
+                    }
                     if (weak == null)
                     {
-                        await PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                     else
                     {
-                        await PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                 }
-            };
-            
-            huntDrawn.Invoke();
+            }
+        }
+        catch(Exception e)
+        {
+            //wow! 你再给我不一致试试？
         }
     }
 }

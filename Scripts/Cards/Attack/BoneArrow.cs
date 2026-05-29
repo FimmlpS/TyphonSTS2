@@ -21,7 +21,7 @@ public class BoneArrow : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9,ValueProp.Move),
+        new DamageVar(8,ValueProp.Move),
         new BlockVar(9,ValueProp.Move),
         new CardsVar(2)
     ];

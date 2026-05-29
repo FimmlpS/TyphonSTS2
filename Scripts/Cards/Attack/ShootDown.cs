@@ -22,12 +22,12 @@ public class ShootDown : AbstractTyphonCard
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Exhaust,
+        TyphonKeywords.Continue,
         TyphonKeywords.Chase
     ];
 
     public ShootDown()
-        : base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+        : base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
     {
         
     }
@@ -47,7 +47,7 @@ public class ShootDown : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(2m);
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)

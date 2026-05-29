@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp037onvmg6b7"
-path="res://.godot/imported/tmp01.png-e1aad7cd572d63a5c980808796a8eab4.ctex"
+uid="uid://df5hoai8mykmd"
+path="res://.godot/imported/contrast.png-126b20270cf20e1ef395ef1a9115ebbb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Typhon/images/cards/tmp01.png"
-dest_files=["res://.godot/imported/tmp01.png-e1aad7cd572d63a5c980808796a8eab4.ctex"]
+source_file="res://Typhon/images/cards/contrast.png"
+dest_files=["res://.godot/imported/contrast.png-126b20270cf20e1ef395ef1a9115ebbb.ctex"]
 
 [params]
 
