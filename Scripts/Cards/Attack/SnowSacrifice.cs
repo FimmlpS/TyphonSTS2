@@ -23,7 +23,7 @@ public class SnowSacrifice : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9,ValueProp.Move)
+        new DamageVar(7,ValueProp.Move)
     ];
 
     public SnowSacrifice() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
@@ -36,7 +36,7 @@ public class SnowSacrifice : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         //await CreatureCmd.TriggerAnim(base.Owner.Creature, "Attack", base.Owner.Character.AttackAnimDelay);
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).TargetingAllOpponents(base.CombatState)
+        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
             .WithNoAttackerAnim()
             .BeforeDamage(async delegate
             {

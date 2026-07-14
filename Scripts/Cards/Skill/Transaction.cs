@@ -30,7 +30,7 @@ public class Transaction : AbstractTyphonCard
             int energy = cardModel.EnergyCost.GetAmountToSpend();
             if (energy > 0)
             {
-                await CreatureCmd.Damage(choiceContext, Owner.Creature, energy, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this);
+                await CreatureCmd.Damage(choiceContext, Owner.Creature, energy, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, cardPlay);
                 await CardPileCmd.Draw(choiceContext, energy, Owner);
             }
         }

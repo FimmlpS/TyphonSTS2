@@ -12,7 +12,7 @@
     "TYPHON-STARISH.description":"下次打出时，将一张[gold]星愿[/gold]从你的抽牌堆，弃牌堆，消耗堆放入手牌。",
 
     "TYPHON-CHASE.title":"追逐",
-    "TYPHON-CHASE.description":"这张牌在每场战斗开始时会被[gold]消耗[/gold]。达成[blue]后续条件[/blue]时，从消耗牌堆放回你的手牌。",
+    "TYPHON-CHASE.description":"这张牌在每场战斗开始时会被[gold]消耗[/gold]。达成[blue]后续条件[/blue]时，若你的手中没有同名牌，从消耗牌堆放回你的手牌。",
 
     "TYPHON-ETERNAL_CHASE.title":"永恒追逐",
     "TYPHON-ETERNAL_CHASE.description":"在你回合开始时，将这张牌从[gold]消耗牌堆[/gold]放回你的手牌。"

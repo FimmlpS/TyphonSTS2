@@ -1,6 +1,8 @@
 using System.Reflection;
+using System.Reflection.Emit;
 using BaseLib.Extensions;
 using BaseLib.Utils;
+using BaseLib.Utils.Patching;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -116,23 +118,27 @@ public class HuntTipPatch
     }
 }
 
-[HarmonyPatch(typeof(Hook), nameof(Hook.AfterCardDrawn))]
+[HarmonyPatch(typeof(Hook), nameof(Hook.AfterCardDrawn), MethodType.Async)]
 public class HuntDrawnPatch
 {
-    [HarmonyPostfix]
-    public static void Postfix(ICombatState combatState, PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+    // [HarmonyPostfix]
+    // public static void Postfix(ICombatState combatState, PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw, ref Task __result)
+    // {
+    //     __result = Done(card,choiceContext);
+    // }
+
+    [HarmonyTranspiler]
+    public static IEnumerable<CodeInstruction> AfterDrawn(ILGenerator generator, IEnumerable<CodeInstruction> instructions, MethodBase original)
     {
-        choiceContext.PushModel(card);
-        Done(card,choiceContext);
-        choiceContext.PopModel(card);
+        return AsyncMethodCall.Create(generator, instructions, original, AccessTools.Method(typeof(HuntDrawnPatch),nameof(BeforeDrawn)),beforeState:original);
     }
 
-    public static void Done(CardModel __instance)
+    public static async Task BeforeDrawn(PlayerChoiceContext choiceContext, CardModel card)
     {
-        Done(__instance, null);
+        await Done(card, choiceContext);
     }
 
-    public static void Done(CardModel __instance, PlayerChoiceContext? context)
+    public static async Task Done(CardModel __instance, PlayerChoiceContext? context)
     {
         try
         {
@@ -150,11 +156,11 @@ public class HuntDrawnPatch
                     }
                     if (weak == null)
                     {
-                        PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        await PowerCmd.Apply<WeakPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                     else
                     {
-                        PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                        await PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
                     }
                 }
             }

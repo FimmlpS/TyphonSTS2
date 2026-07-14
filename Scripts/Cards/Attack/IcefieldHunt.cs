@@ -71,7 +71,7 @@ public class IcefieldHunt : AbstractTyphonCard
             bool hasTrauma = cardPlay.Target.HasPower<TraumaPower>();
 
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitCount(attackTimes)
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Purple))

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -44,8 +45,7 @@ public class Hide : AbstractTyphonCard
         {
             return;
         }
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
+        if (!CardHelper.CanChase(this))
         {
             return;
         }

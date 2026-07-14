@@ -69,6 +69,9 @@
 	"TYPHON-TRANSACTION.title":"交易",
 	"TYPHON-TRANSACTION.description":"[gold]消耗[/gold]{IfUpgraded:show:1或2张|一张}手牌。\n失去等同[blue]其耗能[/blue]的生命并抽等量牌。",
 
+	"TYPHON-DO_WITH_ABILITY.title":"量力而行",
+	"TYPHON-DO_WITH_ABILITY.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n将所有手牌洗回你的[gold]抽牌堆[/gold]，每有2张就抽1张牌。",
+
 	"COMMON-UNCOMMON":"",
 
 	"TYPHON-DIVINE.title":"占卜",
@@ -199,6 +202,10 @@
 	"TYPHON-SNOW_DAUGHTER.title":"雪的女儿",
 	"TYPHON-SNOW_DAUGHTER.description":"你的回合开始时，从你的[gold]消耗牌堆[/gold]随机取回一张不带有[gold]消耗[/gold]属性的攻击牌或技能牌。",
 
+	"TYPHON-SNOW_AND_WOOD.title":"雪与木",
+	"TYPHON-SNOW_AND_WOOD.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n为手牌中的一张技能牌添加[gold]连射[/gold]。",
+	"TYPHON-SNOW_AND_WOOD.selectionScreenPrompt":"选择一张牌添加连射",
+
 	"UNCOMMON-RARE":"",
 
 	"TYPHON-.title":"",
@@ -247,7 +254,7 @@
 	"TYPHON-SNOW_SACRIFICE.description":"对所有敌人造成{Damage:diff()}点伤害。\n如果这张牌的耗能低于3，再打出一张耗能+1的复制。",
 
 	"TYPHON-ANMAS_LOVE.title":"安玛的爱",
-	"TYPHON-ANMAS_LOVE.description":"重复至多{Repeat:diff()}次：\n选择抽牌堆中一张牌[gold]消耗[/gold]，获得等同其耗能的{energyPrefix:energyIcons(1)}。",
+	"TYPHON-ANMAS_LOVE.description":"重复至多{Repeat:diff()}次：\n从抽牌堆中随机5张牌选择一张[gold]消耗[/gold]，获得等同其耗能的{energyPrefix:energyIcons(1)}。",
 	"TYPHON-ANMAS_LOVE.selectionScreenPrompt":"选择一张牌消耗",
 
 	"TYPHON-MORTAL_EYE.title":"余我枯朽的眼",

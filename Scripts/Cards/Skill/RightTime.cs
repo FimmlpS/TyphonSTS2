@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.HoverTips;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -55,8 +56,7 @@ public class RightTime : AbstractTyphonCard
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
+        if (!CardHelper.CanChase(this))
         {
             return;
         }

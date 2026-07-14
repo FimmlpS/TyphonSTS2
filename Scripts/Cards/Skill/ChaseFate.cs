@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -39,8 +40,7 @@ public class ChaseFate : AbstractTyphonCard
 
     public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
     {
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
+        if (!CardHelper.CanChase(this))
         {
             return;
         }

@@ -29,7 +29,7 @@ public class DissolveNothingPower : AbstractTyphonPower
         if (player == base.Owner.Player)
         {
             DamageVar damageVar = (DamageVar)base.DynamicVars["SelfDamage"];
-            await CreatureCmd.Damage(choiceContext, base.Owner, Amount, damageVar.Props, base.Owner, null);
+            await CreatureCmd.Damage(choiceContext, base.Owner, Amount, damageVar.Props, base.Owner, null, null);
             await CreatureCmd.Heal(Owner,Amount);
         }
     }

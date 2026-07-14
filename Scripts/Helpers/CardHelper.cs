@@ -166,4 +166,18 @@ public class CardHelper
     {
         return CardField.isAlternating.Get(card);
     }
+
+    //判断是否可以追逐（即是否有同名手牌在手中）
+    public static bool CanChase(CardModel card)
+    {
+        if(card.Owner!=null && PileType.Hand.GetPile(card.Owner).Cards.Count(c => c.Id == card.Id) == 0)
+        {
+            //且此牌正在消耗堆中
+            if (PileType.Exhaust.GetPile(card.Owner).Cards.Contains(card))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }

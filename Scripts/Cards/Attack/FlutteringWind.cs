@@ -45,7 +45,7 @@ public class FlutteringWind : AbstractTyphonCard
         foreach(Creature target in validTargets)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(target)
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Blue))
             .WithNoAttackerAnim()

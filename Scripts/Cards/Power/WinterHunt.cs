@@ -51,8 +51,7 @@ public class WinterHunt : AbstractTyphonCard
     {
         if(power.Owner == Owner.Creature && Owner.Creature.Powers.Count >= DynamicVars["Powers"].IntValue)
         {
-            CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-            if (!exhaust.Cards.Contains(this))
+            if (!CardHelper.CanChase(this))
             {
                 return;
             }

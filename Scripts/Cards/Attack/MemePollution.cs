@@ -31,7 +31,7 @@ public class MemePollution : AbstractTyphonCard
         if (cardPlay.Target != null)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithNoAttackerAnim()
             .WithHitVfxNode((Creature t) => NGaseousImpactVfx.Create(t, Colors.Purple))

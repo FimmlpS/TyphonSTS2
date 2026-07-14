@@ -33,7 +33,7 @@ public class NoLongerGlory : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).TargetingAllOpponents(base.CombatState)
+        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
             .OnlyPlayAnimOnce()
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Black))
             .Execute(choiceContext);
@@ -41,7 +41,7 @@ public class NoLongerGlory : AbstractTyphonCard
         int collapseAmt = Owner.Creature.GetPowerAmount<CollapsePower>();
         if (collapseAmt < Owner.Creature.CurrentHp)
         {
-            await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this);
+            await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, cardPlay);
             await PowerCmd.Apply<CollapsePower>(choiceContext,Owner.Creature,DynamicVars["CollapsePower"].BaseValue,Owner.Creature,this);
         } 
     }

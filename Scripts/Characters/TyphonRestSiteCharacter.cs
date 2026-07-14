@@ -29,8 +29,8 @@ public partial class TyphonRestSiteCharacter : NRestSiteCharacter
         {
             return;
         }
-        MegaTrackEntry megaTrackEntry = new MegaSprite(childSpineNode).GetAnimationState().SetAnimation("Sit");
-        megaTrackEntry?.SetTrackTime(megaTrackEntry.GetAnimationEnd() * Rng.Chaotic.NextFloat());
+        new MegaSprite(childSpineNode).GetAnimationState().SetAnimation("Sit");
+        //megaTrackEntry?.SetTrackTime(megaTrackEntry.GetAnimationEnd() * Rng.Chaotic.NextFloat());
 
     }
 }

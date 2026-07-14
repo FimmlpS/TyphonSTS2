@@ -8,8 +8,8 @@ public partial class TyphonMerchantCharacter : NMerchantCharacter
 {
     public override void _Ready()
     {
-        MegaTrackEntry megaTrackEntry = new MegaSprite(GetChild(0)).GetAnimationState().SetAnimation("Relax", true);
-        megaTrackEntry?.SetTrackTime(megaTrackEntry.GetAnimationEnd() * Rng.Chaotic.NextFloat());
+        new MegaSprite(GetChild(0)).GetAnimationState().SetAnimation("Relax", true);
+        //megaTrackEntry?.SetTrackTime(megaTrackEntry.GetAnimationEnd() * Rng.Chaotic.NextFloat());
     
     }
 }

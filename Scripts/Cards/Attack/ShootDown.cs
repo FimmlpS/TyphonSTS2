@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using Godot;
 using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Combat;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Attack;
 
@@ -36,7 +37,7 @@ public class ShootDown : AbstractTyphonCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Black))
             .WithHitFx("vfx/vfx_attack_slash")
@@ -56,8 +57,7 @@ public class ShootDown : AbstractTyphonCard
         {
             if(CombatManager.Instance.History.CardPlaysFinished.Count(e => e.HappenedThisTurn(CombatState) && e.CardPlay.Card.Owner == Owner) >= DynamicVars.Repeat.IntValue)
             {
-                CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-                if (!exhaust.Cards.Contains(this))
+                if (!CardHelper.CanChase(this))
                 {
                     return;
                 }

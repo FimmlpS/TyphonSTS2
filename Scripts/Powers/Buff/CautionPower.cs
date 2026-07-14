@@ -22,7 +22,7 @@ public class CautionPower : AbstractTyphonPower
         Flash();
         if (t != null)
         {
-            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), t, base.Amount, ValueProp.Unpowered, base.Owner, null);
+            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), t, base.Amount, ValueProp.Unpowered, base.Owner, null, null);
         }
     }
 
@@ -37,7 +37,7 @@ public class CautionPower : AbstractTyphonPower
         Flash();
         if (t != null)
         {
-            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), t, base.Amount, ValueProp.Unpowered, base.Owner, null);
+            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), t, base.Amount, ValueProp.Unpowered, base.Owner, null, null);
         }
     }
 }

@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using Godot;
 using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Combat;
+using Typhon.Scripts.Helpers;
 
 namespace Typhon.Scripts.Cards.Attack;
 
@@ -32,7 +33,7 @@ public class Imminent : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).TargetingAllOpponents(base.CombatState)
+        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
             .OnlyPlayAnimOnce()
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Black))
             .Execute(choiceContext);
@@ -41,7 +42,8 @@ public class Imminent : AbstractTyphonCard
         List<Creature> targets = new List<Creature>();
         foreach(Creature target in GetPossibleTargets())
         {
-            if(target.CurrentHp < curLowest)
+            //不能为0
+            if(target.CurrentHp < curLowest && target.CurrentHp>0)
             {
                 targets.Clear();
                 curLowest = target.CurrentHp;
@@ -50,7 +52,7 @@ public class Imminent : AbstractTyphonCard
         }
         foreach(Creature target in targets)
         {
-            await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).Targeting(target)
+            await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(target)
             .OnlyPlayAnimOnce()
             .WithHitVfxNode((Creature t) => NShivThrowVfx.Create(base.Owner.Creature, t, Colors.Black))
             .Execute(choiceContext);
@@ -77,8 +79,7 @@ public class Imminent : AbstractTyphonCard
         {
             return;
         }
-        CardPile exhaust = PileType.Exhaust.GetPile(Owner);
-        if (!exhaust.Cards.Contains(this))
+        if (!CardHelper.CanChase(this))
         {
             return;
         }

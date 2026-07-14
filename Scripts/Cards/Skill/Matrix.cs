@@ -31,7 +31,7 @@ public class Matrix : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this);
+        await CreatureCmd.Damage(choiceContext, base.Owner.Creature, base.DynamicVars.HpLoss.BaseValue, ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, cardPlay);
         foreach(Creature creature in CombatState.GetOpponentsOf(Owner.Creature))
         {
             await PowerCmd.Apply<StrengthPower>(choiceContext,creature,-1,Owner.Creature,this);
@@ -39,15 +39,15 @@ public class Matrix : AbstractTyphonCard
         await Cmd.Wait(0.25f);
     }
 
-    protected override PileType GetResultPileTypeForCardPlay()
+    protected override (PileType, CardPilePosition) GetResultPileTypeAndPositionForCardPlay()
     {
-        PileType resultPileTypeForCardPlay = base.GetResultPileTypeForCardPlay();
-        if (resultPileTypeForCardPlay != PileType.Discard)
+        (PileType, CardPilePosition) resultPileTypeForCardPlay = base.GetResultPileTypeAndPositionForCardPlay();
+        if (resultPileTypeForCardPlay.Item1 != PileType.Discard)
         {
             return resultPileTypeForCardPlay;
         }
 
-        return PileType.Draw;
+        return (PileType.Draw, CardPilePosition.Random);
     }
 
     protected override void OnUpgrade()

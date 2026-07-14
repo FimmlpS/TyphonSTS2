@@ -97,19 +97,9 @@ public class CardPlayedPatch
 [HarmonyPatch(typeof(Hook),nameof(Hook.ModifyCardPlayResultPileTypeAndPosition))]
 public class PileResultModifyPatch
 {
-    [HarmonyPrefix]
-    public static bool Prefix(out IEnumerable<AbstractModel> modifiers, ref IEnumerable<AbstractModel> __state)
-    {
-        modifiers = null;
-        __state = modifiers;
-        return true;
-    }
-
     [HarmonyPostfix]
-    public static void Postfix(ref (PileType,CardPilePosition) __result, CombatState combatState, CardModel card, bool isAutoPlay, ResourceInfo resources, PileType pileType, CardPilePosition position, out IEnumerable<AbstractModel> modifiers,  ref IEnumerable<AbstractModel> __state)
+    public static void Postfix(ref (PileType,CardPilePosition) __result, CombatState combatState, CardModel card, bool isAutoPlay, ResourceInfo resources, PileType pileType, CardPilePosition position)
     {
-        modifiers = __state ?? Enumerable.Empty<AbstractModel>();
-
         if (card.Owner!=null&&card.Keywords.Contains(TyphonKeywords.Continue))
         {
             CardPlayStartedEntry cardPlayStartedEntry = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == card.Owner && e.CardPlay.Card != card);
@@ -125,18 +115,9 @@ public class PileResultModifyPatch
 [HarmonyPatch(typeof(Hook),nameof(Hook.ModifyCardPlayCount))]
 public class PlayCountModifyPatch
 {
-    [HarmonyPrefix]
-    public static bool Prefix(out List<AbstractModel> modifyingModels, ref List<AbstractModel> __state)
-    {
-        modifyingModels = null;
-        __state = modifyingModels;
-        return true;
-    }
-
     [HarmonyPostfix]
-    public static void Postfix(ref int __result, CombatState combatState, CardModel card, int playCount, Creature? target, out List<AbstractModel> modifyingModels, ref List<AbstractModel> __state)
+    public static void Postfix(ref int __result, CombatState combatState, CardModel card, int playCount, Creature? target, List<AbstractModel> modifyingModels)
     {
-        modifyingModels = __state ?? new List<AbstractModel>();
         CardField.isAlternating.Set(card,false);
         if (card.Owner != null)
         {

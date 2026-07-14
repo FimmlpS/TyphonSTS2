@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Extensions;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -33,9 +34,10 @@ public class AnmasLove : AbstractTyphonCard
             remainTimes--;
             //await PlayerCmd.LoseEnergy(1,Owner);
             //await CardPileCmd.ShuffleIfNecessary(choiceContext, Owner);
-            CardModel card = (await CardSelectCmd.FromSimpleGrid(choiceContext, (from c in PileType.Draw.GetPile(base.Owner).Cards
+            List<CardModel> randomList = (from c in PileType.Draw.GetPile(base.Owner).Cards
                                                                                      orderby c.Rarity, c.Id
-                                                                                     select c).ToList(), base.Owner, new CardSelectorPrefs(base.SelectionScreenPrompt, 0, 1))).FirstOrDefault();
+                                                                                     select c).ToList();
+            CardModel card = (await CardSelectCmd.FromSimpleGrid(choiceContext, randomList.StableShuffle<CardModel>(CombatState.RunState.Rng.CombatCardSelection).Take(5).ToList(), base.Owner, new CardSelectorPrefs(base.SelectionScreenPrompt, 0, 1))).FirstOrDefault();
             if (card != null)
             {
                 await CardCmd.Exhaust(choiceContext, card);

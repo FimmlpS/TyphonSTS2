@@ -33,7 +33,7 @@ public class Nightmare : AbstractTyphonCard
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int vigorAmt = cardPlay.Target.GetPowerAmount<VigorPower>();
         int traumaAmt = cardPlay.Target.GetPowerAmount<TraumaPower>();
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this).Targeting(cardPlay.Target)
+        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         await PowerCmd.Apply<VigorPower>(choiceContext,cardPlay.Target, vigorAmt, Owner.Creature, this);

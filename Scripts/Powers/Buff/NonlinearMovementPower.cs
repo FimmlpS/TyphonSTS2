@@ -48,7 +48,7 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber, 
         return _deepered ? new Color(255, 215, 0) : new Color(135, 206, 250);
     }
 
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if(dealer != Owner)
         {

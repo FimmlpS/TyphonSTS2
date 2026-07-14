@@ -38,7 +38,9 @@ public class BeforeVastPower : AbstractTyphonPower, IExtraAmountSubscriber
         int turns = Math.Max(1,DynamicVars["Turns"].IntValue);
         int takeDmg = (int)(DynamicVars["DamageReceived"].BaseValue/turns);
         (await PowerCmd.Apply<VastPower>(choiceContext,Owner,turns,Owner,null)).SetDamage(takeDmg);
-        await PowerCmd.Remove(this);
+        //清空
+        DynamicVars["DamageReceived"].BaseValue=0;
+        await PowerCmd.Decrement(this);
     }
 
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)

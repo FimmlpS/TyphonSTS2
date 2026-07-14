@@ -47,7 +47,7 @@ public class HeavyAsMire : AbstractTyphonCard
         foreach(CardModel card in drawPile.Cards.Take(xValue))
         {
             TyphonHelper.ApplyHuntToCard(card, DynamicVars[HuntVar.HuntDynamicName].IntValue);
-            HuntDrawnPatch.Done(card,choiceContext);
+            await HuntDrawnPatch.Done(card,choiceContext);
         }
         for(int i = 0; i < xValue; i++)
         {
