@@ -8,7 +8,8 @@ using Typhon.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using Typhon.Scripts.Helpers;
 using Typhon.Scripts.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+
 
 namespace Typhon.Scripts.Cards.Power;
 
@@ -16,7 +17,9 @@ namespace Typhon.Scripts.Cards.Power;
 public class Cadence : AbstractTyphonCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        TipHelper.Static(TipHelper.HUNT,DynamicVars[HuntVar.HuntDynamicName])
+        TipHelper.Static(TipHelper.HUNT,DynamicVars[HuntVar.HuntDynamicName]),
+        HoverTipFactory.FromPower<TraumaPower>(),
+        HoverTipFactory.FromPower<StrengthPower>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -31,10 +34,6 @@ public class Cadence : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        foreach(CardModel card in PileType.Hand.GetPile(Owner).Cards.ToList())
-        {
-            TyphonHelper.ApplyHuntToCard(card,DynamicVars[HuntVar.HuntDynamicName].IntValue);
-        }
         await PowerCmd.Apply<CadencePower>(choiceContext,Owner.Creature, DynamicVars["CadencePower"].BaseValue, Owner.Creature, this);
     }
 

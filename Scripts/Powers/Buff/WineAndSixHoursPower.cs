@@ -23,7 +23,7 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
 
     private class Data
     {
-        public int cardsPlayedThisTurn;
+        public int hpLost;
     }
 
     protected override object InitInternalData()
@@ -33,50 +33,38 @@ public class WineAndSixHoursPower : AbstractTyphonPower, IExtraAmountSubscriber
 
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        GetInternalData<Data>().cardsPlayedThisTurn = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) =>  e.CardPlay.Card.Owner.Creature == base.Owner && e.HappenedThisTurn(base.CombatState));
+        GetInternalData<Data>().hpLost = 0;
         InvokeDisplayAmountChanged();
         return Task.CompletedTask;
     }
 
-    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
-        if (cardPlay.Card.Owner != base.Owner.Player)
+        if (creature != Owner || !Owner.IsPlayer || delta>=0)
         {
             return;
         }
-
-        GetInternalData<Data>().cardsPlayedThisTurn++;
-        if (GetInternalData<Data>().cardsPlayedThisTurn == 6)
+        int change = (int)Math.Abs(delta);
+        GetInternalData<Data>().hpLost+=change;
+        while (GetInternalData<Data>().hpLost >= 6)
         {
-            Flash();
-            for (int i = 0; i < base.Amount; i++)
+            GetInternalData<Data>().hpLost-=6;
+            for(int i = 0; i < Amount; i++)
             {
-                CardModel card = cardPlay.Card.CreateClone();
-                //CardCmd.ApplyKeyword(card,CardKeyword.Retain);
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner.Player);
-                if(card.Enchantment == null)
+                CardModel drawn = await CardPileCmd.Draw(new ThrowingPlayerChoiceContext(), Owner.Player);
+                if(drawn!=null && ModelDb.Enchantment<SlumberingEssence>().CanEnchant(drawn))
                 {
-                    CardCmd.Enchant<SlumberingEssence>(card,1);
+                    CardCmd.Enchant<SlumberingEssence>(drawn,1);
                 }
             }
         }
+
         InvokeDisplayAmountChanged();
-    }
-
-    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (side == base.Owner.Side)
-        {
-            GetInternalData<Data>().cardsPlayedThisTurn = 0;
-            InvokeDisplayAmountChanged();
-        }
-
-        return Task.CompletedTask;
     }
 
     public string GetExtraAmountText()
     {
-        return GetInternalData<Data>().cardsPlayedThisTurn.ToString();
+        return GetInternalData<Data>().hpLost.ToString();
     }
 
     public Color GetExtraAmountColor()

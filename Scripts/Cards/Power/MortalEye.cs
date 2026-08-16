@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using Typhon.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.HoverTips;
-using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Helpers;
@@ -20,6 +19,7 @@ public class MortalEye : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new PowerVar<MortalEyePower>("MortalEyePower",2),
         new HuntVar(1, false)
     ];
 
@@ -30,11 +30,11 @@ public class MortalEye : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<MortalEyePower>(choiceContext,Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<MortalEyePower>(choiceContext,Owner.Creature, DynamicVars["MortalEyePower"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["MortalEyePower"].UpgradeValueBy(2);  
     }
 }

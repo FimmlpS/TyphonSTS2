@@ -20,7 +20,7 @@ public class RouterPower : AbstractTyphonPower
         {
             return;
         }
-        if(card.Owner.Creature == Owner && oldPileType != PileType.Draw && card.Pile?.Type == PileType.Hand)
+        if(card.Owner.Creature == Owner && oldPileType == PileType.Exhaust && card.Pile?.Type != PileType.Exhaust)
         {
             await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
             await PowerCmd.Apply<BlockNextTurnPower>(new ThrowingPlayerChoiceContext(),Owner,Amount,Owner,null);

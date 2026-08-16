@@ -21,7 +21,7 @@ public class ForeverHunt : AbstractTyphonCard
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<VigorPower>(),
-        HoverTipFactory.FromKeyword(TyphonKeywords.Alternate)
+        HoverTipFactory.FromPower<AlternateMorePower>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -42,17 +42,17 @@ public class ForeverHunt : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["VigorPower"].UpgradeValueBy(1);
-        if (IsInCombat)
-        {
-            if (CardHelper.CanApplyAlternate(this))
-            {
-                CardHelper.ApplyAlternateToCard(this);
-            }
-        }
-        else
-        {
-            AddKeyword(TyphonKeywords.Alternate);
-        }
+        DynamicVars["VigorPower"].UpgradeValueBy(2);
+        // if (IsInCombat)
+        // {
+        //     if (CardHelper.CanApplyAlternate(this))
+        //     {
+        //         CardHelper.ApplyAlternateToCard(this);
+        //     }
+        // }
+        // else
+        // {
+        //     AddKeyword(TyphonKeywords.Alternate);
+        // }
     }
 }

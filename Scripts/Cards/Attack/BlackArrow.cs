@@ -41,6 +41,7 @@ public class BlackArrow : AbstractTyphonCard
         }
         
         EnergyCost.AddThisCombat(1);
+        DynamicVars.Damage.BaseValue += 1;
         DynamicVars.Repeat.BaseValue += 1;
         TyphonHelper.ApplyHuntToCard(this, 1);
     }

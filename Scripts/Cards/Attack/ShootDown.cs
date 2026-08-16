@@ -61,11 +61,8 @@ public class ShootDown : AbstractTyphonCard
                 {
                     return;
                 }
-                CardPileAddResult result = await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
-                if (result.success)
-                {
-                    DynamicVars.Repeat.BaseValue++;
-                }
+                await CardHelper.Chase(choiceContext, this);
+                DynamicVars.Repeat.BaseValue++;
             }
         }
     }

@@ -18,6 +18,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models.Relics;
 using Typhon.Scripts.Cards.Attack;
 using Typhon.Scripts.DynamicVars;
 using Typhon.Scripts.Helpers;
@@ -29,6 +30,8 @@ public class HuntField
 {
     
     public static readonly SpireField<CardModel, int> HuntNumber = new (()=>0);
+
+    public static readonly SpireField<CardModel, bool> SharpAsTooth = new (()=>false);
 
     public static void SetHuntNumber(CardModel cardModel, int val)
     {
@@ -138,17 +141,33 @@ public class HuntDrawnPatch
         await Done(card, choiceContext);
     }
 
-    public static async Task Done(CardModel __instance, PlayerChoiceContext? context)
+    public static async Task Done(CardModel __instance, PlayerChoiceContext? context, int triggerAmt = -1)
     {
         try
         {
             int huntNum = HuntField.GetHuntNumber(__instance);
+            if (triggerAmt > 0)
+            {
+                huntNum = triggerAmt;
+            }
 
             if (huntNum > 0 && __instance.Owner != null)
             {
-                Creature creature = __instance.Owner.RunState.Rng.CombatTargets.NextItem(__instance.Owner.Creature.CombatState.HittableEnemies);
-                if (creature != null)
+                List<Creature> aimTargets = [];
+                if (HuntField.SharpAsTooth.Get(__instance))
                 {
+                    aimTargets.AddRange(__instance.Owner.Creature.CombatState.HittableEnemies);
+                }
+                else
+                {
+                    Creature creature = __instance.Owner.RunState.Rng.CombatTargets.NextItem(__instance.Owner.Creature.CombatState.HittableEnemies);
+                    if (creature != null)
+                        aimTargets.Add(creature);
+                }
+                
+                foreach (Creature creature in aimTargets)
+                {
+                    TyphonHelper.Hunt(__instance, huntNum);
                     PowerModel weak = creature.GetPower<WeakPower>();
                     if (context == null)
                     {
@@ -161,6 +180,11 @@ public class HuntDrawnPatch
                     else
                     {
                         await PowerCmd.Apply<TraumaPower>(context, [creature], huntNum, __instance.Owner.Creature, __instance, false);  
+                    }
+                    MortalEyePower mortalEyePower = __instance.Owner.Creature.GetPower<MortalEyePower>();
+                    if (mortalEyePower != null)
+                    {
+                        await mortalEyePower.OnTrigger(creature, context);
                     }
                 }
             }

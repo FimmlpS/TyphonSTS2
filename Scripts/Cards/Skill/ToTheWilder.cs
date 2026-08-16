@@ -5,33 +5,23 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
+using Typhon.Scripts.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
+using Typhon.Scripts.Enums;
+using MegaCrit.Sts2.Core.CardSelection;
 
 namespace Typhon.Scripts.Cards.Skill;
 
 [Pool(typeof(TyphonCardPool))]
 public class ToTheWilder : AbstractTyphonCard
 {
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromKeyword(CardKeyword.Exhaust),
+        HoverTipFactory.FromKeyword(TyphonKeywords.Alternate)
+    ];
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(2m),
-        new CalculationExtraVar(-1m),
-        new CalculatedVar("CalculatedCards").WithMultiplier(delegate(CardModel card, Creature? _)
-        {
-            if (card.Pile == null)
-            {
-                return 0;
-            }
-            int num = (from e in CombatManager.Instance.History.Entries.OfType<EnergySpentEntry>()
-                where e.HappenedThisTurn(card.CombatState) && e.Actor.Player == card.Owner
-                select e).Sum((EnergySpentEntry c) => c.Amount);
-            if (card.Pile.Type == PileType.Play)
-            {
-                num -= card.EnergyCost.GetWithModifiers(CostModifiers.All);
-            }
-            return num;
-        })
+
     ];
 
     public ToTheWilder() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.None)
@@ -41,11 +31,21 @@ public class ToTheWilder : AbstractTyphonCard
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CardPileCmd.Draw(choiceContext, ((CalculatedVar)base.DynamicVars["CalculatedCards"]).Calculate(cardPlay.Target), base.Owner);
+        CardModel c = (await CardSelectCmd.FromHand(choiceContext, Owner, new CardSelectorPrefs(SelectionScreenPrompt,1,1),(c)=>CardHelper.CanApplyAlternate(c),this)).FirstOrDefault();
+        if (c != null)
+        {
+            CardPileCmd.Add(c,PileType.Hand);
+            CardModel c2 = (await CardSelectCmd.FromHand(choiceContext, Owner, new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt,1,1),(tmp)=>tmp.EnergyCost.GetAmountToSpend()==c.EnergyCost.GetAmountToSpend() && tmp.Type==c.Type && tmp!=c,this)).FirstOrDefault();
+            if (c2 != null)
+            {
+                await CardCmd.Exhaust(choiceContext, c2);
+                CardHelper.ApplyAlternateToCard(c);
+            }
+        }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(1m);
+        AddKeyword(CardKeyword.Retain);
     }
 }

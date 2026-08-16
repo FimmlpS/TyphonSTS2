@@ -3,11 +3,9 @@ using Typhon.Scripts.Pools;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Commands;
 using Typhon.Scripts.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
-using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -23,7 +21,7 @@ public class ResidualShadow : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(1)
+        new CardsVar(2)
     ];
 
     public ResidualShadow() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)

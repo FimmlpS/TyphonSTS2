@@ -73,7 +73,7 @@ public class FinalEliminate : AbstractTyphonCard
             {
                 return;
             }
-            await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+            await CardHelper.Chase(new ThrowingPlayerChoiceContext(), this);
         }
     }
 

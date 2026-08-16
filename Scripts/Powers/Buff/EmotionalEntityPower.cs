@@ -25,6 +25,11 @@ public class EmotionalEntityPower : AbstractTyphonPower, IParadigmSubscriber
         if(Deepered() && side == CombatSide.Player)
         {
             await PowerCmd.Remove(this);
+            CollapsePower co = Owner.GetPower<CollapsePower>();
+            if (co != null)
+            {
+                await co.ApplyParadigm(choiceContext, 1);
+            }
         }
     }
 

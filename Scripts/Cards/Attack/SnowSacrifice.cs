@@ -6,24 +6,33 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
-using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Models;
+using Godot;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
 
 namespace Typhon.Scripts.Cards.Attack;
 
 [Pool(typeof(TyphonCardPool))]
 public class SnowSacrifice : AbstractTyphonCard
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        TyphonKeywords.Continue
-    ];
-
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(7,ValueProp.Move)
+        new CalculationBaseVar(7),
+        new ExtraDamageVar(5),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card,_)=> {
+            if(card.Owner==null){
+                return 0;
+            }
+            HashSet<ModelId> ids = new HashSet<ModelId>();
+            foreach(PowerReceivedEntry entry in CombatManager.Instance.History.Entries.Where(e=>e is PowerReceivedEntry pe && pe.Actor == card.Owner.Creature)){
+                ids.Add(entry.Power.Id);
+            }
+            return ids.Count;
+        })
     ];
 
     public SnowSacrifice() : base(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
@@ -31,12 +40,10 @@ public class SnowSacrifice : AbstractTyphonCard
         
     }
 
-    List<CardModel> _extraToPlays = new List<CardModel>();
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         //await CreatureCmd.TriggerAnim(base.Owner.Creature, "Attack", base.Owner.Character.AttackAnimDelay);
-        await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
+        await DamageCmd.Attack(DynamicVars.CalculatedDamage).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
             .WithNoAttackerAnim()
             .BeforeDamage(async delegate
             {
@@ -45,13 +52,13 @@ public class SnowSacrifice : AbstractTyphonCard
                 NCreature nCreature2 = NCombatRoom.Instance?.GetCreatureNode(enemies.Last());
                 if (nCreature2 != null && nCreature != null)
                 {
-                    // Vector2 vfxSpawnPosition = nCreature.VfxSpawnPosition + new Vector2(0f, -600f);
-                    // NHyperbeamVfx nHyperbeamVfx = NHyperbeamVfx.Create(vfxSpawnPosition, nCreature2.VfxSpawnPosition);
-                    // if (nHyperbeamVfx != null)
-                    // {
-                    //     NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(nHyperbeamVfx);
-                    //     await Cmd.Wait(0.5f);
-                    // }
+                    Vector2 vfxSpawnPosition = nCreature.VfxSpawnPosition + new Vector2(0f, -600f);
+                    NHyperbeamVfx nHyperbeamVfx = NHyperbeamVfx.Create(vfxSpawnPosition, nCreature2.VfxSpawnPosition);
+                    if (nHyperbeamVfx != null)
+                    {
+                        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(nHyperbeamVfx);
+                        await Cmd.Wait(0.5f);
+                    }
                     foreach (Creature item in enemies)
                     {
                         NHyperbeamImpactVfx nHyperbeamImpactVfx = NHyperbeamImpactVfx.Create(base.Owner.Creature, item);
@@ -64,35 +71,11 @@ public class SnowSacrifice : AbstractTyphonCard
 
             })
             .Execute(choiceContext);
-
-        if(cardPlay.Resources.EnergyValue < 3)
-        {
-            //😄真的不会有一堆BUG吗
-            CardModel cardModel = CreateClone();
-            cardModel.EnergyCost.SetThisCombat(cardPlay.Resources.EnergyValue + 1);
-            //await CardCmd.AutoPlay(choiceContext, cardModel, null);
-            _extraToPlays.Add(cardModel);
-        }
-        
-        
-    }
-
-    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (cardPlay.Card != this)
-        {
-            return;
-        }
-        while (_extraToPlays.Count > 0)
-        {
-            CardModel card = _extraToPlays[0];
-            _extraToPlays.RemoveAt(0);
-            await CardCmd.AutoPlay(choiceContext, card, null);
-        }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.CalculationBase.UpgradeValueBy(3);
+        DynamicVars.ExtraDamage.UpgradeValueBy(1);
     }
 }

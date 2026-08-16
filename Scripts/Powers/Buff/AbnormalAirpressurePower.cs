@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using Typhon.Scripts.Subscribers;
 
@@ -30,8 +31,8 @@ public class AbnormalAirpressurePower
         InvokeDisplayAmountChanged();
         if (Owner.CombatState != null)
         {
-            Rng rng = Owner.CombatState.RunState.Rng.CombatCardSelection;
-            localRng = new Rng(rng.Seed, rng.Counter);
+            RunRngSet set = Owner.CombatState.RunState.Rng;
+            localRng = new Rng(set.Seed);
         }
         return base.AfterApplied(applier, cardSource);
     }
@@ -40,7 +41,7 @@ public class AbnormalAirpressurePower
     {
         if (localRng != null && Owner.IsPlayer && card.Owner == Owner.Player)
         {
-            bool drawMore = localRng.NextFloat(1f) < (_deepered ? 0.2f : 0.1f);
+            bool drawMore = localRng.NextFloat(1f) < (_deepered ? 0.20f : 0.10f);
             if (drawMore)
             {
                 await CardPileCmd.Draw(choiceContext, card.Owner);

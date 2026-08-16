@@ -39,15 +39,14 @@ public class Matrix : AbstractTyphonCard
         await Cmd.Wait(0.25f);
     }
 
-    protected override (PileType, CardPilePosition) GetResultPileTypeAndPositionForCardPlay()
+    protected override CardLocation GetResultLocationForCardPlay()
     {
-        (PileType, CardPilePosition) resultPileTypeForCardPlay = base.GetResultPileTypeAndPositionForCardPlay();
-        if (resultPileTypeForCardPlay.Item1 != PileType.Discard)
+        CardLocation result = base.GetResultLocationForCardPlay();
+        if(result.pileType != PileType.Discard)
         {
-            return resultPileTypeForCardPlay;
+            return result;
         }
-
-        return (PileType.Draw, CardPilePosition.Random);
+        return new CardLocation(Owner, PileType.Draw, CardPilePosition.Random);
     }
 
     protected override void OnUpgrade()

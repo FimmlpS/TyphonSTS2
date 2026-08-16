@@ -1,8 +1,12 @@
 using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using Typhon.Scripts.Enums;
 using Typhon.Scripts.Modifiers;
@@ -167,10 +171,10 @@ public class CardHelper
         return CardField.isAlternating.Get(card);
     }
 
-    //判断是否可以追逐（即是否有同名手牌在手中）
+    //判断是否可以追逐
     public static bool CanChase(CardModel card)
     {
-        if(card.Owner!=null && PileType.Hand.GetPile(card.Owner).Cards.Count(c => c.Id == card.Id) == 0)
+        if(card.Owner!=null)
         {
             //且此牌正在消耗堆中
             if (PileType.Exhaust.GetPile(card.Owner).Cards.Contains(card))
@@ -179,5 +183,18 @@ public class CardHelper
             }
         }
         return false;
+    }
+
+    //那追逐罢
+    public static async Task Chase(PlayerChoiceContext choiceContext, CardModel card)
+    {
+        await CardPileCmd.Add(card, PileType.Draw.GetPile(card.Owner), CardPilePosition.Top);
+        ICombatState combatState = card.CombatState;
+        AccessTools.Method(typeof(CombatHistory), "Add", [typeof(ICombatState),typeof(CombatHistoryEntry)])
+        .Invoke(CombatManager.Instance.History,
+        [
+            combatState,
+            new CardChasedEntry(card, combatState.RoundNumber, combatState.CurrentSide, CombatManager.Instance.History, combatState.Players)
+        ]);
     }
 }

@@ -1,3 +1,5 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -46,10 +48,10 @@ public class DeconstructionPower : AbstractTyphonPower
         {
             return Task.CompletedTask;
         }
-        if (!target.Powers.Contains(power))
+        if (CombatManager.Instance.History.Entries.FirstOrDefault(e=>e is PowerReceivedEntry pe && pe.Actor==Owner && pe.Power.Id==power.Id)==null)
         {
             Flash();
-            DrawnAmount++;
+            DrawnAmount+=Amount;
         }
         return Task.CompletedTask;
     }
@@ -66,8 +68,15 @@ public class DeconstructionPower : AbstractTyphonPower
         }
         if (DrawnAmount>0)
         {
-            DrawnAmount--;
-            await CardPileCmd.Draw(choiceContext, Owner.Player);
+            int amt = Amount;
+            for(int i = 0; i < amt; i++)
+            {
+                if (DrawnAmount > 0)
+                {
+                    DrawnAmount--;
+                    await CardPileCmd.Draw(choiceContext, Owner.Player);
+                }
+            }
         }
     }
 }

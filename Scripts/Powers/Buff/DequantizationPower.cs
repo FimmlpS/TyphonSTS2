@@ -29,7 +29,7 @@ public class DequantizationPower : AbstractTyphonPower, IParadigmSubscriber
             return 0m;
         }
 
-        if(dealer != null && (dealer.HasPower<StrengthPower>()||target.HasPower<StranglePower>()))
+        if(dealer != null && (dealer.HasPower<StrengthPower>()||target.HasPower<StrengthPower>()))
         {
             StrengthPower s = dealer.GetPower<StrengthPower>();
             int delAmt = 0;

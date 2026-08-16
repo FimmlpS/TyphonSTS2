@@ -17,7 +17,7 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber, 
 
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override int DisplayAmount => _deepered?100:50;
+    public override int DisplayAmount => _deepered?60:30;
 
     bool _deepered = false;
 
@@ -40,7 +40,7 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber, 
 
     public string GetExtraAmountText()
     {
-        return _deepered ? "100%" : "50%";
+        return _deepered ? "60%" : "30%";
     }
 
     public Color GetExtraAmountColor()
@@ -70,6 +70,6 @@ public class NonlinearMovementPower : AbstractTyphonPower, IParadigmSubscriber, 
             return 1m;
         }
 
-        return _deepered ? 2m : 1.5m;
+        return _deepered ? 1.6m : 1.3m;
     }
 }

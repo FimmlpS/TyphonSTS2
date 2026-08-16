@@ -15,7 +15,7 @@ public class Typhon : PlaceholderCharacterModel
 {
     public override Color NameColor => new(0.42f,0.42f,1f);
 
-    public override Color EnergyLabelOutlineColor => new(0.1f, 0.1f, 1f);
+    public override Color EnergyLabelOutlineColor => new(0.51f, 0f, 0.65f);
 
     public override CharacterGender Gender => CharacterGender.Feminine;
 
@@ -30,7 +30,7 @@ public class Typhon : PlaceholderCharacterModel
     // 人物头像2号。
     public override string CustomIconPath => "res://Typhon/scenes/TyphonIcon.tscn";
     // 能量表盘tscn路径。要自定义见下。
-    //public override string CustomEnergyCounterPath => "res://Typhon/scenes/test_energy_counter.tscn";
+    public override string CustomEnergyCounterPath => "res://Typhon/scenes/TyphonEnergy.tscn";
     // 篝火休息动画。
     public override string CustomRestSiteAnimPath => "res://Typhon/scenes/TyphonRest.tscn";
     // 商店人物动画。
@@ -74,12 +74,12 @@ public class Typhon : PlaceholderCharacterModel
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
         ModelDb.Card<Strike>(),
-        ModelDb.Card<Strike>(),
+        //ModelDb.Card<Strike>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
-        ModelDb.Card<Defend>(),
+        //ModelDb.Card<Defend>(),
         ModelDb.Card<Hunt>(),
         ModelDb.Card<SharpAsTooth>()
     ];

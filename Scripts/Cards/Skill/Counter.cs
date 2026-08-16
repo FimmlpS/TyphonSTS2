@@ -15,7 +15,7 @@ namespace Typhon.Scripts.Cards.Skill;
 public class Counter : AbstractTyphonCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromKeyword(TyphonKeywords.Alternate)
+        HoverTipFactory.FromPower<AlternateMorePower>()
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [

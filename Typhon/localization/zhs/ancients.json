@@ -5,5 +5,20 @@
     "THE_ARCHITECT.talk.TYPHON-TYPHON.0-0r.next":"凝视",
     "THE_ARCHITECT.talk.TYPHON-TYPHON.0-1r.char":"死亡，不过是回家的路。",
     "THE_ARCHITECT.talk.TYPHON-TYPHON.0-1r.next":"拉弓",
-    "THE_ARCHITECT.talk.TYPHON-TYPHON.0-attack":"Both"
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.0-attack":"Both",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.1-0r.ancient":"远方的号角止息，你还未寻得归途？",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.1-0r.next":"凝视",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.1-1r.char":"只要雪还在下……这里就是我的家乡",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.1-1r.next":"拉弓",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.1-attack":"Both",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.2-0r.ancient":"毁于一旦，不是吗？",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.2-0r.next":"闭眼",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.2-1r.char":"我永远不会停下",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.2-1r.next":"拉弓",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.2-attack":"Both",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.3-0r.ancient":"这座高塔……为何会有雪落下？",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.3-0r.next":"闭眼",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.3-1r.char":"那不是雪。\n那是尘与骸。",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.3-1r.next":"拉弓",
+    "THE_ARCHITECT.talk.TYPHON-TYPHON.3-attack":"Both"
 }

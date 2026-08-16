@@ -17,7 +17,7 @@ public class Router : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<RouterPower>("RouterPower", 2)
+        new PowerVar<RouterPower>("RouterPower", 3)
     ];
 
     public Router() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)

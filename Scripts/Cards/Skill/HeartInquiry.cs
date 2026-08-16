@@ -6,18 +6,22 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.CardSelection;
 
 namespace Typhon.Scripts.Cards.Skill;
 
 [Pool(typeof(TyphonCardPool))]
 public class HeartInquiry : AbstractTyphonCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(12, ValueProp.Move),
-        new CardsVar(1)
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Retain
     ];
 
-    public HeartInquiry() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new BlockVar(12, ValueProp.Move)
+    ];
+
+    public HeartInquiry() : base(2, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
         
     }
@@ -25,19 +29,22 @@ public class HeartInquiry : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-    }
-
-    public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
-    {
-        if(card == this)
+        if (Keywords.Contains(CardKeyword.Retain))
         {
-            await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
+            CardModel selection = (await CardSelectCmd.FromHand(prefs: new CardSelectorPrefs(SelectionScreenPrompt, 1), context: choiceContext, player: base.Owner, filter: delegate (CardModel c)
+            {
+                return !c.Keywords.Contains(CardKeyword.Retain);       
+            }, source: this)).FirstOrDefault();
+            if (selection != null)
+            {
+                CardCmd.RemoveKeyword(this, CardKeyword.Retain);
+                CardCmd.ApplyKeyword(selection, CardKeyword.Retain);
+            }
         }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3);
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(4);
     }
 }

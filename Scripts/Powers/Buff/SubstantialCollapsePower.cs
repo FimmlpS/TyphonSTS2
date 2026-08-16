@@ -15,7 +15,7 @@ public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber
 
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override int DisplayAmount => _deepered?50:25;
+    public override int DisplayAmount => _deepered?40:20;
 
     bool _deepered = false;
 
@@ -32,7 +32,7 @@ public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber
 
     public string GetExtraAmountText()
     {
-        return _deepered ? "50%" : "25%";
+        return _deepered ? "40%" : "20%";
     }
 
     public Color GetExtraAmountColor()
@@ -63,6 +63,6 @@ public class SubstantialCollapsePower : AbstractTyphonPower, IParadigmSubscriber
             return 1m;
         }
 
-        return _deepered ? 0.5m : 0.75m;
+        return _deepered ? 0.6m : 0.8m;
     }
 }

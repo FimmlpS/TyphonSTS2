@@ -9,7 +9,9 @@ public class TyphonCardPool : CustomCardPoolModel
 {
     public override string Title => "Typhon";
 
-    public override string EnergyColorName => "ironclad";
+    public override string? BigEnergyIconPath => "res://Typhon/images/icon/energybg_typhon.png";
+
+    public override string? TextEnergyIconPath => "res://Typhon/images/icon/energy_icon_typhon.png";
 
     public override Color DeckEntryCardColor => new(0.6f,0.6f,1f);
 

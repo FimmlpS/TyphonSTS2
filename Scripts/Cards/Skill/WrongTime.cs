@@ -26,8 +26,8 @@ public class WrongTime : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(1),
-        new HuntVar(1)
+        new CardsVar(2),
+        new HuntVar(2)
     ];
 
     public WrongTime() : base(0, CardType.Skill, CardRarity.Token, TargetType.None)
@@ -38,16 +38,17 @@ public class WrongTime : AbstractTyphonCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         IEnumerable<CardModel> drawn = await CardPileCmd.Draw(choiceContext,DynamicVars.Cards.BaseValue,Owner);
-        foreach(CardModel card in drawn)
-        {
-            TyphonHelper.ApplyHuntToCard(card, DynamicVars[HuntVar.HuntDynamicName].IntValue);
-            await HuntDrawnPatch.Done(card,choiceContext);
-        }
+        // foreach(CardModel card in drawn)
+        // {
+        //     TyphonHelper.ApplyHuntToCard(card, DynamicVars[HuntVar.HuntDynamicName].IntValue);
+        //     await HuntDrawnPatch.Done(card,choiceContext);
+        // }
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars[HuntVar.HuntDynamicName].UpgradeValueBy(1);
     }
 
     public static IEnumerable<WrongTime> CreateSpecial(Player owner, int amount, ICombatState combatState)

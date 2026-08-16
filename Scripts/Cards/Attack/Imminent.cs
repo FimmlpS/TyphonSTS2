@@ -75,7 +75,7 @@ public class Imminent : AbstractTyphonCard
 
     public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if(cardPlay.Card.Owner != Owner && cardPlay.Card.Type != CardType.Attack)
+        if(cardPlay.Card.Owner != Owner || cardPlay.Card.Type != CardType.Skill)
         {
             return;
         }
@@ -84,9 +84,9 @@ public class Imminent : AbstractTyphonCard
             return;
         }
 
-        if(CombatManager.Instance.History.CardPlaysFinished.Count(e=>e.CardPlay.Card.Owner==Owner && e.CardPlay.Card.Type == CardType.Attack)>=DynamicVars.Cards.IntValue)
+        if(CombatManager.Instance.History.CardPlaysFinished.Count(e=>e.CardPlay.Card.Owner==Owner && e.CardPlay.Card.Type == CardType.Skill)>=DynamicVars.Cards.IntValue)
         {
-            await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));            
+            await CardHelper.Chase(choiceContext, this);      
         }
     }
 }

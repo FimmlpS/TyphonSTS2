@@ -41,16 +41,17 @@ public class SnowGod : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        if (IsInCombat)
-        {
-            if (CardHelper.CanApplyAlternate(this))
-            {
-                CardHelper.ApplyAlternateToCard(this);
-            }
-        }
-        else
-        {
-            AddKeyword(TyphonKeywords.Alternate);
-        }
+        // if (IsInCombat)
+        // {
+        //     if (CardHelper.CanApplyAlternate(this))
+        //     {
+        //         CardHelper.ApplyAlternateToCard(this);
+        //     }
+        // }
+        // else
+        // {
+        //     AddKeyword(TyphonKeywords.Alternate);
+        // }
+        AddKeyword(CardKeyword.Retain);
     }
 }

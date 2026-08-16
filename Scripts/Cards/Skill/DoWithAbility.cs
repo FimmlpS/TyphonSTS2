@@ -33,7 +33,8 @@ public class DoWithAbility : AbstractTyphonCard
                 drawn++;
             }
         }
-        drawn/=2;
+        drawn/=3;
+        drawn*=3;
         await CardPileCmd.Draw(choiceContext,drawn,Owner);
     }
 

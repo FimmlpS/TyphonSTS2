@@ -7,8 +7,9 @@ using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using Typhon.Scripts.Helpers;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Models;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -39,9 +40,9 @@ public class Hide : AbstractTyphonCard
         DynamicVars.Block.UpgradeValueBy(3);
     }
 
-    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if(cardPlay.Card.Owner != Owner)
+        if (!participants.Contains(Owner.Creature))
         {
             return;
         }
@@ -49,31 +50,56 @@ public class Hide : AbstractTyphonCard
         {
             return;
         }
-        CardType cardType = default;
-        int nums = 0;
-        foreach(CardPlayFinishedEntry entry in CombatManager.Instance.History.CardPlaysFinished.Where(e=>e.CardPlay.Card.Owner == Owner).Reverse())
+        await CardHelper.Chase(choiceContext, this);
+    }
+
+    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
+    {
+        if(card == this)
         {
-            if (cardType == default)
+            CardModel c = await CardPileCmd.Draw(choiceContext, Owner);
+            if (causedByEthereal)
             {
-                cardType = entry.CardPlay.Card.Type;
-                nums++;      
+                c?.GiveSingleTurnRetain();
             }
-            else if(cardType == entry.CardPlay.Card.Type)
-            {
-                nums++;
-                if (nums >= 3)
-                {
-                    break;
-                }
-            }
-            else
-            {
-                break;
-            }
-        }
-        if (nums >= 3)
-        {
-            await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
         }
     }
+
+    // public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    // {
+    //     if(cardPlay.Card.Owner != Owner)
+    //     {
+    //         return;
+    //     }
+    //     if (!CardHelper.CanChase(this))
+    //     {
+    //         return;
+    //     }
+    //     CardType cardType = default;
+    //     int nums = 0;
+    //     foreach(CardPlayFinishedEntry entry in CombatManager.Instance.History.CardPlaysFinished.Where(e=>e.CardPlay.Card.Owner == Owner).Reverse())
+    //     {
+    //         if (cardType == default)
+    //         {
+    //             cardType = entry.CardPlay.Card.Type;
+    //             nums++;      
+    //         }
+    //         else if(cardType == entry.CardPlay.Card.Type)
+    //         {
+    //             nums++;
+    //             if (nums >= 3)
+    //             {
+    //                 break;
+    //             }
+    //         }
+    //         else
+    //         {
+    //             break;
+    //         }
+    //     }
+    //     if (nums >= 3)
+    //     {
+    //         await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+    //     }
+    // }
 }

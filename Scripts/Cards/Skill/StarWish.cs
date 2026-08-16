@@ -13,11 +13,7 @@ namespace Typhon.Scripts.Cards.Skill;
 public class StarWish : AbstractTyphonCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(3)
-    ];
-
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Exhaust
+        new CardsVar(2)
     ];
 
     public StarWish() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.None)
@@ -36,15 +32,16 @@ public class StarWish : AbstractTyphonCard
 
     public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner == Owner && cardPlay.Card.Keywords.Contains(TyphonKeywords.Starish) && Pile?.Type != PileType.Hand)
+        if (cardPlay.Card.Owner == Owner && cardPlay.Card.Keywords.Contains(TyphonKeywords.Starish))
         {
             CardCmd.RemoveKeyword(cardPlay.Card, TyphonKeywords.Starish);
-            await CardPileCmd.Add(this, PileType.Hand);
+            await CardPileCmd.Draw(choiceContext,Owner);
         }
     }
 
     protected override void OnUpgrade()
     {
-        RemoveKeyword(CardKeyword.Exhaust);
+        //RemoveKeyword(CardKeyword.Exhaust);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

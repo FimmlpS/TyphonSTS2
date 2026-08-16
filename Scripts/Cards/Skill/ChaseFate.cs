@@ -46,7 +46,7 @@ public class ChaseFate : AbstractTyphonCard
         }
         if(shuffler == Owner)
         {
-            await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+            await CardHelper.Chase(choiceContext, this);
         }
     }
 }

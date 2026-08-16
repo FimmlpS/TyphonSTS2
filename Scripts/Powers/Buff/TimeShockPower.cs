@@ -14,6 +14,8 @@ public class TimeShockPower : AbstractTyphonPower
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    public override int DisplayAmount => Math.Max(0,Amount-triggeredThisTurn);
+
     private int triggeredThisTurn = 0;
 
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)

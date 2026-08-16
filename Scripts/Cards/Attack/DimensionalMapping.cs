@@ -4,14 +4,10 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Nodes.Vfx;
-using Godot;
 using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.HoverTips;
 using Typhon.Scripts.Powers;
-using MegaCrit.Sts2.Core.Commands.Builders;
 
 namespace Typhon.Scripts.Cards.Attack;
 

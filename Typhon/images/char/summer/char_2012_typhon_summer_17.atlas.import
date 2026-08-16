@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://xhx253vw4r3a"
+path="res://.godot/imported/char_2012_typhon_summer_17.atlas-e1b8eb455a337756a21c5eb704e9e990.spatlas"
+
+[deps]
+
+source_file="res://Typhon/images/char/summer/char_2012_typhon_summer_17.atlas"
+dest_files=["res://.godot/imported/char_2012_typhon_summer_17.atlas-e1b8eb455a337756a21c5eb704e9e990.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

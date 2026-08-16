@@ -4,13 +4,12 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
 using Typhon.Scripts.Helpers;
 using Typhon.Scripts.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using Typhon.Scripts.Enums;
 using MegaCrit.Sts2.Core.ValueProps;
+using Typhon.Scripts.Patches;
 
 namespace Typhon.Scripts.Cards.Skill;
 
@@ -57,9 +56,15 @@ public class SharpAsTooth : AbstractTyphonCard
             }
             if(drawnFirst != null)
             {
+                HuntField.SharpAsTooth.Set(drawnFirst, true);
                 await CardPileCmd.Add(drawnFirst, draw, CardPilePosition.Top, this);
+                
             }
             await CardPileCmd.Draw(choiceContext, Owner);
+            if(drawnFirst != null)
+            {
+                HuntField.SharpAsTooth.Set(drawnFirst, false);
+            }
         }
     }
 

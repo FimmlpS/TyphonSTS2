@@ -1,7 +1,11 @@
+using System.Reflection;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using Typhon.Scripts.Cards;
+using Typhon.Scripts.Modifiers;
 using Typhon.Scripts.Pools;
 
 namespace Typhon.Scripts.Patches;
@@ -28,5 +32,25 @@ public static class NCardFramePatch
                 frame.Scale = new(1,1);
             }
         }
+    }
+}
+
+[HarmonyPatch(typeof(CardModel), nameof(CardModel.ShouldGlowGold), MethodType.Getter)]
+public static class CardModelShouldGlowGoldPatch
+{
+    [HarmonyPrefix]
+    public static bool Prefix(CardModel __instance, ref bool __result)
+    {
+        FieldInfo field = AccessTools.Field(typeof(CardEnergyCost), "_localModifiers");
+        List<LocalCostModifier> modifiers = (List<LocalCostModifier>)field.GetValue(__instance.EnergyCost);
+        if (modifiers != null)
+        {
+            if(modifiers.Find(m=>m is ContinueModifier||m is AlternateModifier) != null)
+            {
+                __result = true;
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -1,3 +1,6 @@
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat.History;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -70,5 +73,17 @@ public class TyphonHelper
             return TipHelper.Static(TipHelper.HUNT, new DynamicVar("Typhon_Hunt",huntNum));
         }
         return null;
+    }
+
+    //狩猎记录
+    public static async Task Hunt(CardModel card, int huntCount)
+    {
+        ICombatState combatState = card.CombatState;
+        AccessTools.Method(typeof(CombatHistory), "Add", [typeof(ICombatState),typeof(CombatHistoryEntry)])
+        .Invoke(CombatManager.Instance.History,
+        [
+            combatState,
+            new HuntEntry(card, huntCount, combatState.RoundNumber, combatState.CurrentSide, CombatManager.Instance.History, combatState.Players)
+        ]);
     }
 }

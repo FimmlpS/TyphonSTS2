@@ -4,8 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.CardSelection;
 
@@ -15,7 +13,7 @@ namespace Typhon.Scripts.Cards.Skill;
 public class Contrast : AbstractTyphonCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Ethereal
+        CardKeyword.Exhaust
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -38,8 +36,7 @@ public class Contrast : AbstractTyphonCard
             for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
             {
                 CardModel card = selection.CreateClone();
-                card.EnergyCost.AddThisCombat(1);
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, Owner);
+                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, Owner,CardPilePosition.Random);
             }
         }
     }

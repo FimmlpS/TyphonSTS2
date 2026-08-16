@@ -7,6 +7,10 @@
     "TYPHON-WOOD_ENGRAVE.description":"战斗结束时，回复等同你本场战斗[blue]失去生命次数[/blue]的生命（至多8点）。",
     "TYPHON-WOOD_ENGRAVE.flavor":"为便于其他人寻找森林中隐藏的物资，猎手们制作了简单的路标。取用之后，也要记得补充一些，因为树全都知道。",
 
+    "TYPHON-FIRE_IN_ICE.title":"冰中火",
+    "TYPHON-FIRE_IN_ICE.description":"你给予的[gold]创伤[/gold]额外提升15％伤害。",
+    "TYPHON-FIRE_IN_ICE.flavor":"火一直在燃烧，冰却一直未融。看起来很热，摸起来却是冷的，正如你在因非冰原上所见的一切。",
+
     "TYPHON-SHADOW_OF_THE_ICEFIELD.title":"冰原的影子",
     "TYPHON-SHADOW_OF_THE_ICEFIELD.description":"战斗开始时，给予抽牌堆中所有类型各随机一张牌[gold]狩猎[/gold]{Typhon_Hunt:diff()}。",
     "TYPHON-SHADOW_OF_THE_ICEFIELD.flavor":"如果能不再狩猎，不用担心邪魔，你最想做的事是什么？——或许......再投入下一个黑夜吧。",
@@ -17,5 +21,13 @@
 
     "TYPHON-COLLAPSE_SEED.title":"坍缩之种",
     "TYPHON-COLLAPSE_SEED.description":"战斗开始时，你每已损失{HpLoss:diff()}点生命，获得1层[gold]坍缩[/gold]。",
-    "TYPHON-COLLAPSE_SEED.flavor":"坍缩的痕迹落在此处，拒绝被清除。"
+    "TYPHON-COLLAPSE_SEED.flavor":"坍缩的痕迹落在此处，拒绝被清除。",
+
+    "TYPHON-TODO.title":"",
+    "TYPHON-TODO.description":"你每回合打出的第一张牌会被[gold]消耗[/gold]，如果它是攻击牌，本回合获得2点[gold]力量[/gold]，否则获得2点[gold]敏捷[/gold]。",
+    "TYPHON-TODO.flavor":"",
+
+    "TYPHON-SPECIFIC.title":"特限证章[提丰]",
+    "TYPHON-SPECIFIC.description":"每8个回合结束时，对生命值最高的敌人造成1点伤害8次。[purple]此次攻击会尝试移除目标所有力量并提升等量伤害。[/purple]",
+    "TYPHON-SPECIFIC.flavor":"“猎物没有任何机会，能从猎人的手中逃脱。”"
 }

@@ -1,4 +1,5 @@
 using BaseLib.Extensions;
+using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -6,16 +7,16 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Typhon.Scripts.Relics;
+using Typhon.Scripts.Subscribers;
 
 namespace Typhon.Scripts.Powers;
 
-public class TraumaPower : AbstractTyphonPower
+public class TraumaPower : AbstractTyphonPower, IExtraAmountSubscriber
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
-
-    public override int DisplayAmount => Amount * 25;
 
     private class Data
     {
@@ -29,13 +30,19 @@ public class TraumaPower : AbstractTyphonPower
         return new Data();
     }
 
-    private bool IsApplierDeal(Creature? dealer)
+    public bool IsApplierDeal(Creature? dealer)
     {
         if(dealer != Applier && Applier!=null && Applier.IsAlive)
         {
             return false;
         }
         return true;
+    }
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        InvokeDisplayAmountChanged();
+        return base.AfterApplied(applier, cardSource);
     }
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
@@ -48,7 +55,7 @@ public class TraumaPower : AbstractTyphonPower
                 if(internalData.cardPlayToModify == null)
                 {
                     internalData.cardPlayToModify = cardPlay;
-                    internalData.amountWhenPlayStarted = base.Amount;
+                    internalData.amountWhenPlayStarted = Math.Min(4,Amount);
                 }
             }
         }
@@ -60,7 +67,7 @@ public class TraumaPower : AbstractTyphonPower
         Data internalData = GetInternalData<Data>();
         if (cardPlay == internalData.cardPlayToModify) 
         {
-            await PowerCmd.ModifyAmount(context, this, -internalData.amountWhenPlayStarted, null, null);
+            await PowerCmd.ModifyAmount(context, this, -internalData.amountWhenPlayStarted, cardPlay.Card.Owner.Creature, cardPlay.Card);
             internalData.cardPlayToModify = null;
             internalData.amountWhenPlayStarted = 0;
         }
@@ -94,17 +101,56 @@ public class TraumaPower : AbstractTyphonPower
         {
             return 1m;
         }
-        return 1m + 0.25m * base.Amount;
+        return 1m + Math.Min(GetCalcMaxAmount(),GetCalcAmount()*Amount);
     }
 
-    // public override Task AfterModifyingDamageAmount(CardModel? cardSource)
-    // {
-    //     Data internalData = GetInternalData<Data>();
-    //     if(internalData.cardPlayToModify != null && cardSource != null && cardSource != internalData.cardPlayToModify.Card)
-    //     {
-    //         return Task.CompletedTask;
-    //     }
-    //     Flash();
-    //     return Task.CompletedTask;
-    // }
+    public int GetPresentAmount()
+    {
+        if(Applier!=null && Applier.Player?.GetRelic<FireInIce>() != null)
+        {
+            return 40;
+        }
+        return 25;
+    }
+
+    public int GetPresentMaxAmount()
+    {
+        if(Applier!=null && Applier.Player?.GetRelic<FireInIce>() != null)
+        {
+            return 160;
+        }
+        return 100;
+    }
+
+    public decimal GetCalcAmount()
+    {
+        if(Applier!=null && Applier.Player?.GetRelic<FireInIce>() != null)
+        {
+            return 0.4m;
+        }
+        return 0.25m;
+    }
+
+    public decimal GetCalcMaxAmount()
+    {
+        if(Applier!=null && Applier.Player?.GetRelic<FireInIce>() != null)
+        {
+            return 1.6m;
+        }
+        return 1m;
+    }
+
+    public string GetExtraAmountText()
+    {
+        return Math.Min(GetPresentMaxAmount(), GetPresentAmount()*Amount) + "%";
+    }
+
+    public Color GetExtraAmountColor()
+    {
+        if (GetCalcAmount() == 40)
+        {
+            return new Color(255, 215, 0);
+        }
+        return new Color(135, 206, 250);
+    }
 }

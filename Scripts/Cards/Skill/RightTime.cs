@@ -18,7 +18,6 @@ public class RightTime : AbstractTyphonCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
         TyphonKeywords.Chase,
-        CardKeyword.Retain,
         CardKeyword.Exhaust
     ];
 
@@ -65,7 +64,7 @@ public class RightTime : AbstractTyphonCard
             int num = CombatManager.Instance.History.Entries.Count(e => (e is CardExhaustedEntry entry) && entry.Card.Owner == Owner);
             if(num % DynamicVars.Cards.IntValue == 0)
             {
-                await CardPileCmd.Add(this, PileType.Hand.GetPile(Owner));
+                await CardHelper.Chase(choiceContext, this);
             }
         }
 

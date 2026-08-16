@@ -17,7 +17,7 @@ public class Competition : AbstractTyphonCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4,ValueProp.Move),
+        new DamageVar(5,ValueProp.Move),
         new CardsVar(1)
     ];
 

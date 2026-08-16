@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using Typhon.Scripts.Powers;
 using MegaCrit.Sts2.Core.Commands;
+using Typhon.Scripts.Helpers;
+using Typhon.Scripts.Enums;
 
 namespace Typhon.Scripts.Cards.Power;
 
@@ -27,6 +29,16 @@ public class SnowDaughter : AbstractTyphonCard
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        if (IsInCombat)
+        {
+            if (CardHelper.CanApplyContinue(this))
+            {
+                CardHelper.ApplyContinueToCard(this);
+            }
+        }
+        else
+        {
+            AddKeyword(TyphonKeywords.Continue);
+        }
     }
 }

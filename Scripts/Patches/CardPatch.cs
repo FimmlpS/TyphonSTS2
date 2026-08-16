@@ -94,18 +94,18 @@ public class CardPlayedPatch
 // }
 
 //连射（消耗）
-[HarmonyPatch(typeof(Hook),nameof(Hook.ModifyCardPlayResultPileTypeAndPosition))]
+[HarmonyPatch(typeof(Hook),nameof(Hook.ModifyCardPlayResultLocation))]
 public class PileResultModifyPatch
 {
     [HarmonyPostfix]
-    public static void Postfix(ref (PileType,CardPilePosition) __result, CombatState combatState, CardModel card, bool isAutoPlay, ResourceInfo resources, PileType pileType, CardPilePosition position)
+    public static void Postfix(ref CardLocation __result, ICombatState combatState, CardModel card, bool isAutoPlay, ResourceInfo resources, CardLocation cardLocation)
     {
         if (card.Owner!=null&&card.Keywords.Contains(TyphonKeywords.Continue))
         {
             CardPlayStartedEntry cardPlayStartedEntry = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == card.Owner && e.CardPlay.Card != card);
             if(cardPlayStartedEntry!=null && cardPlayStartedEntry.CardPlay.Card.Type == card.Type)
             {
-                __result.Item1 = PileType.Exhaust;
+                __result.pileType = PileType.Exhaust;
             }
         }
     }
@@ -122,12 +122,16 @@ public class PlayCountModifyPatch
         if (card.Owner != null)
         {
             bool extra = false;
-            if(card.Keywords.Contains(TyphonKeywords.Continue) && card.Owner.Creature.HasPower<MirrorTheoryPower>())
+            MirrorTheoryPower mp = card.Owner.Creature.GetPower<MirrorTheoryPower>();
+            if(card.Keywords.Contains(TyphonKeywords.Continue) && mp!=null)
             {
                 CardPlayStartedEntry cardPlayStartedEntry = CombatManager.Instance.History.CardPlaysStarted.LastOrDefault((CardPlayStartedEntry e) => e.CardPlay.Card.Owner == card.Owner && e.CardPlay.Card != card);
                 if(cardPlayStartedEntry!=null && cardPlayStartedEntry.CardPlay.Card.Type == card.Type)
                 {
-                    extra = true;
+                    if (mp.triggerOnce())
+                    {
+                        extra = true;
+                    }
                 }
             }
             else if (card.Keywords.Contains(TyphonKeywords.Alternate))
